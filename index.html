@@ -1,8 +1,8 @@
 <!DOCTYPE html>
-<html lang="de">
+<html lang="en">
 <head>
 <meta charset="utf-8">
-<title>MiTE: Breaking Everything – Rezepte</title>
+<title>MiTE: Breaking Everything – Wiki</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <style>
   :root { --bg:#1b1b22; --panel:#2a2a33; --slot:#8b8b8b; --slotd:#373737; --slotl:#fff; --txt:#e8e8e8; --dim:#9a9aa8; --acc:#7fd1ff; }
@@ -62,6 +62,35 @@
   table.fuel tr:hover td { background:#2c2c36; }
   .rowit { display:flex; align-items:center; gap:8px; cursor:pointer; }
   a { color:var(--acc); }
+  #tabs { display:flex; gap:2px; }
+  #tabs .tab { background:#23232c; color:#cfcfd8; border:1px solid #444; border-bottom:2px solid transparent; padding:6px 12px; cursor:pointer; font-size:13.5px; }
+  #tabs .tab:hover { background:#30303c; }
+  #tabs .tab.on { background:#2d3d4a; color:#fff; border-color:#4a6a80; border-bottom-color:var(--acc); }
+  .gnav { display:flex; flex-wrap:wrap; gap:8px; margin:8px 0 18px; }
+  .gcard { background:#24242d; border:1px solid #3a3a48; border-radius:6px; padding:10px 14px; cursor:pointer; min-width:190px; flex:1 1 190px; max-width:260px; }
+  .gcard:hover, .gcard.on { border-color:var(--acc); background:#2a3340; }
+  .gcard b { display:block; color:#fff; margin-bottom:2px; } .gcard span { color:var(--dim); font-size:12.5px; }
+  .guide { max-width:1100px; }
+  .guide h3 { margin:22px 0 8px; font-size:16px; color:var(--acc); }
+  .guide p, .guide li { line-height:1.55; }
+  .guide ol, .guide ul { padding-left:22px; margin:6px 0; }
+  .guide .row { display:flex; gap:22px; flex-wrap:wrap; align-items:flex-start; }
+  .guide table { border-collapse:collapse; margin:6px 0 10px; }
+  .guide td, .guide th { padding:5px 10px; border-bottom:1px solid #333; text-align:left; vertical-align:middle; }
+  .guide th { color:var(--dim); font-weight:500; }
+  .layer { text-align:center; }
+  .layer .lbl { color:var(--dim); font-size:12px; margin-bottom:4px; }
+  .lg { display:grid; gap:0; background:#c6c6c6; padding:6px; border:2px solid; border-color:#fff #555 #555 #fff; }
+  .lg .slot { width:44px; height:44px; }
+  .lg .air { background:repeating-linear-gradient(45deg,#6d6d6d,#6d6d6d 4px,#7b7b7b 4px,#7b7b7b 8px); }
+  .lg .mark { outline:3px solid #ffd54a; outline-offset:-3px; }
+  .note { background:#2b2a1e; border-left:3px solid #d9a521; padding:7px 12px; margin:10px 0; color:#e9e2c8; }
+  .warn { background:#2e1f1f; border-left:3px solid #e05555; padding:7px 12px; margin:10px 0; color:#f0d0d0; }
+  .legend { display:flex; gap:14px; flex-wrap:wrap; margin:6px 0; font-size:13px; color:#ccc; align-items:center; }
+  .legend .slot { width:30px; height:30px; }
+  .legend .slot .ic, .legend .slot svg.cube { width:24px; height:24px; }
+  .gui { background:#c6c6c6; border:2px solid; border-color:#fff #555 #555 #fff; padding:10px 14px; display:inline-grid; grid-template-columns:auto auto auto auto; gap:6px 10px; align-items:center; color:#333; font-size:12px; }
+
   body.wide #right { display:none; }
   body.wide #left { flex-basis:100%; }
   .chips { display:flex; gap:6px; flex-wrap:wrap; margin:6px 0 12px; }
@@ -101,15 +130,11 @@
   <filter id="tint"><feColorMatrix type="matrix" values="0.47 0 0 0 0  0 0.74 0 0 0  0 0 0.32 0 0  0 0 0 1 0"/></filter>
 </svg>
 <header>
-  <h1>MiTE: Breaking Everything <small>– Rezepte (aus der Jar)</small></h1>
-  <input id="q" placeholder="Item suchen …  (z. B. pickaxe, copper, furnace)" autocomplete="off">
-  <label class="chk"><input type="checkbox" id="onlyr"> nur mit Rezept</label>
-  <button class="tb" id="bFuel">Brennstoffe</button>
-  <button class="tb" id="bHeat">Öfen &amp; Hitze</button>
-  <button class="tb" id="bCore">Furnace Core</button>
-  <button class="tb" id="bOre">Erz-Höhen</button>
-  <button class="tb" id="bAch">Achievements</button>
-  <button class="tb" id="bBack" title="Zurück (Backspace)">← Zurück</button>
+  <h1>MiTE: Breaking Everything <small>– wiki from the game files</small></h1>
+  <nav id="tabs"><button class="tab" data-tab="home">📖 Recipes</button><button class="tab" data-tab="guide">🧭 Guides</button><button class="tab" data-tab="ores">⛏ Ore Heights</button><button class="tab" data-tab="ach">🏆 Achievements</button></nav>
+  <input id="q" placeholder="Search items …  (e.g. pickaxe, copper, furnace)" autocomplete="off">
+  <label class="chk"><input type="checkbox" id="onlyr"> only with recipe</label>
+  <button class="tb" id="bBack" title="Back (Backspace)">← Back</button>
 </header>
 <main>
   <section id="left"></section>
@@ -122,7 +147,7 @@
 const D = window.DATA, I = D.items;
 const T = k => 'tex/' + k + '.png';
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const HEAT_NAMES = {1:'Lagerfeuer / Lehm- / Sandsteinofen', 2:'Steinofen', 3:'Obsidianofen', 4:'Netherrack-Ofen'};
+const HEAT_NAMES = {1:'Campfire / clay / sandstone furnace', 2:'Cobblestone furnace', 3:'Obsidian furnace', 4:'Netherrack furnace'};
 
 function icon(k) {
   const it = I[k] || I[k.split(':')[0] + ':0'];
@@ -165,7 +190,7 @@ function renderGrid() {
   const s = q.value.trim().toLowerCase();
   const ks = listKeys.filter(k => (!s || I[k].n.toLowerCase().includes(s)) && (!onlyr.checked || hasRecipe.has(k)));
   grid.innerHTML = ks.map(k => `<div class="cell" data-k="${k}">${icon(k)}</div>`).join('');
-  document.getElementById('gridinfo').textContent = `${ks.length} Items · Linksklick = Rezept, Rechtsklick = Verwendung`;
+  document.getElementById('gridinfo').textContent = `${ks.length} items · left click = recipe, right click = uses`;
 }
 q.addEventListener('input', renderGrid); onlyr.addEventListener('change', renderGrid);
 
@@ -180,15 +205,15 @@ function craftCard(r) {
   if (r.s) { for (let y = 0; y < r.h; y++) for (let x = 0; x < r.w; x++) cells[y*3+x] = r.in[y*r.w+x]; }
   else r.in.forEach((x, i) => cells[i] = x);
   const meta = [];
-  meta.push(r.s ? '<b>Werkbank</b>' : '<b>Werkbank</b> · formlos');
-  if (r.mat) meta.push(`<span class="badge mat" title="Material des Rezepts – bestimmt in MiTE, welche Werkbank nötig ist">${esc(r.mat)}</span>`);
-  if (r.d) meta.push(`Schwierigkeit ${r.d}`);
-  if (r.b) meta.push(`<span class="badge book" title="Rezept muss erst per Wissensbuch freigeschaltet werden">Buch: ${esc(r.b)}</span>`);
+  meta.push(r.s ? '<b>Crafting</b>' : '<b>Crafting</b> · shapeless');
+  if (r.mat) meta.push(`<span class="badge mat" title="Recipe material – decides which workbench tier you need">${esc(r.mat)}</span>`);
+  if (r.d) meta.push(`Difficulty ${r.d}`);
+  if (r.b) meta.push(`<span class="badge book" title="Must be unlocked with a knowledge book first">Book: ${esc(r.b)}</span>`);
   return `<div class="rc"><div class="g3">${cells.map(c => slot(c && [c[0], 1])).join('')}</div><span class="arrow">➜</span>${slot(r.o, true)}<div class="meta">${meta.join('<br>')}</div></div>`;
 }
 function smeltCard(r) {
-  const meta = [r.i2 ? '<b>Ofen</b> · Legierung' : '<b>Ofen</b>'];
-  if (r.h != null) meta.push(`<span class="badge heat">Hitze ${r.h}</span><br>${esc(HEAT_NAMES[r.h] || '')}${r.h < 4 ? ' oder besser' : ''}`);
+  const meta = [r.i2 ? '<b>Furnace</b> · alloy' : '<b>Furnace</b>'];
+  if (r.h != null) meta.push(`<span class="badge heat">Heat ${r.h}</span><br>${esc(HEAT_NAMES[r.h] || '')}${r.h < 4 ? ' or better' : ''}`);
   return `<div class="rc">${slot(r.i)}${r.i2 ? '<span class="arrow">+</span>' + slot(r.i2) : ''}<span class="flame">🔥</span><span class="arrow">➜</span>${slot(r.o, true)}<div class="meta">${meta.join('<br>')}</div></div>`;
 }
 
@@ -197,15 +222,15 @@ function grid3(r) {
   for (let y = 0; y < r.h; y++) for (let x = 0; x < r.w; x++) cells[y*3+x] = r.in[y*r.w+x];
   return `<div class="g3">${cells.map(c => slot(c)).join('')}</div>`;
 }
-const coreBadge = r => `<span class="badge heat" title="Nötige Temperatur im Furnace Core">${r.t} °C</span>` + (r.core ? ` <span class="badge mat" title="Mindest-Kern des Furnace Core">Kern: ${esc(r.core)}</span>` : '');
+const coreBadge = r => `<span class="badge heat" title="Temperature the Furnace Core must reach">${r.t} °C</span>` + (r.core ? ` <span class="badge mat" title="Minimum Furnace Core type">Core: ${esc(r.core)}</span>` : '');
 function coreCard(r) {
   const meta = ['<b>Furnace Core</b>', coreBadge(r)];
-  if (r.d) meta.push(`Schwierigkeit ${r.d}`);
+  if (r.d) meta.push(`Difficulty ${r.d}`);
   return `<div class="rc">${grid3(r)}<span class="flame">🔥</span><span class="arrow">➜</span>${slot(r.o, true)}<div class="meta">${meta.join('<br>')}</div></div>`;
 }
 function coreSmeltCard(r) {
-  const meta = ['<b>Furnace Core</b> · Einschmelzen', coreBadge(r)];
-  if (r.mould) meta.push(`mit ${esc(nm(r.mould))}`);
+  const meta = ['<b>Furnace Core</b> · melting', coreBadge(r)];
+  if (r.mould) meta.push(`with ${esc(nm(r.mould))}`);
   return `<div class="rc">${slot(r.i)}${r.mould ? '<span class="arrow">+</span>' + slot([r.mould, 1]) : ''}<span class="flame">🔥</span><span class="arrow">➜</span>${slot(r.o, true)}<div class="meta">${meta.join('<br>')}</div></div>`;
 }
 
@@ -215,16 +240,19 @@ let hist = [], cur = null;
 function go(v, push = true) { if (push && cur) hist.push(cur); cur = v; render(); location.hash = v.t + (v.k ? '/' + v.k : ''); }
 function render() {
   const v = cur;
+  document.body.classList.toggle('wide', !!v && (v.t === 'ach' || v.t === 'ores' || v.t === 'guide'));
+  const tabOf = !v || ['home', 'r', 'u'].includes(v.t) ? 'home' : ['guide', 'fuel', 'heat', 'core'].includes(v.t) ? 'guide' : v.t;
+  document.querySelectorAll('#tabs .tab').forEach(b => b.classList.toggle('on', b.dataset.tab === tabOf));
   if (!v || v.t === 'home') return home();
   if (v.t === 'fuel') return fuel();
-  document.body.classList.toggle('wide', v.t === 'ach' || v.t === 'ores');
+  if (v.t === 'guide') return guideView(v.k);
   if (v.t === 'core') return coreView();
   if (v.t === 'ach') return achView();
   if (v.t === 'ores') { if (v.k) oreGrp = v.k; return oreView(); }
   if (v.t === 'heat') return heat();
   const k = v.k, it = I[k] || {};
-  let html = `<h2>${slot([k,1], true)} ${esc(nm(k))}</h2><div class="hint">ID ${esc(k)}${it.burn ? ` · Brennstoff: ${it.burn} Ticks, Hitze ${it.heat}` : ''}${it.temp != null ? ` · Furnace-Core-Temperatur ${it.temp} °C` : ''}${statLine(it) ? ' · ' + statLine(it) : ''}</div>${it.tp ? `<div class="tipbox">${tipLines(it)}</div>` : ''}`;
-  html += `<div class="nav"><button class="tb ${v.t==='r'?'on':''}" data-go="r">Rezepte (Herstellung)</button><button class="tb ${v.t==='u'?'on':''}" data-go="u">Verwendungen</button></div>`;
+  let html = `<h2>${slot([k,1], true)} ${esc(nm(k))}</h2><div class="hint">ID ${esc(k)}${it.burn ? ` · fuel: ${it.burn} ticks, heat ${it.heat}` : ''}${it.temp != null ? ` · Furnace Core temperature ${it.temp} °C` : ''}${statLine(it) ? ' · ' + statLine(it) : ''}</div>${it.tp ? `<div class="tipbox">${tipLines(it)}</div>` : ''}`;
+  html += `<div class="nav"><button class="tb ${v.t==='r'?'on':''}" data-go="r">Recipes (how to make)</button><button class="tb ${v.t==='u'?'on':''}" data-go="u">Uses</button></div>`;
   let c, s, fc, fs;
   if (v.t === 'r') {
     c = D.recipes.filter(r => matches(r.o[0], k)); s = D.smelt.filter(r => matches(r.o[0], k));
@@ -235,43 +263,43 @@ function render() {
     fc = D.core.filter(r => r.in.some(x => x && matches(x[0], k)));
     fs = D.coreSmelt.filter(r => matches(r.i[0], k) || (r.mould && matches(r.mould, k)));
   }
-  if (c.length) html += `<div class="sect">Werkbank (${c.length})</div>` + c.map(craftCard).join('');
-  if (fc.length) html += `<div class="sect">Furnace Core – Gießen (${fc.length})</div>` + fc.map(coreCard).join('');
-  if (fs.length) html += `<div class="sect">Furnace Core – Einschmelzen (${fs.length})</div>` + fs.map(coreSmeltCard).join('');
-  if (s.length) html += `<div class="sect">Ofen (${s.length})</div>` + s.map(smeltCard).join('');
+  if (c.length) html += `<div class="sect">Crafting (${c.length})</div>` + c.map(craftCard).join('');
+  if (fc.length) html += `<div class="sect">Furnace Core – casting (${fc.length})</div>` + fc.map(coreCard).join('');
+  if (fs.length) html += `<div class="sect">Furnace Core – melting (${fs.length})</div>` + fs.map(coreSmeltCard).join('');
+  if (s.length) html += `<div class="sect">Furnace (${s.length})</div>` + s.map(smeltCard).join('');
   c = c.concat(fc, fs);
-  if (v.t === 'u' && it.burn) html += `<div class="sect">Brennstoff</div><div class="hint">Brennt ${it.burn} Ticks (${(it.burn/20).toFixed(1)} s) mit Hitzestufe ${it.heat}.</div>`;
-  if (!c.length && !s.length) html += `<div class="empty">${v.t === 'r' ? 'Kein Rezept – wird gefunden, abgebaut oder von Mobs fallen gelassen.' : 'Wird in keinem Rezept verwendet.'}</div>`;
+  if (v.t === 'u' && it.burn) html += `<div class="sect">Fuel</div><div class="hint">Burns for ${it.burn} ticks (${(it.burn/20).toFixed(1)} s) at heat level ${it.heat}.</div>`;
+  if (!c.length && !s.length) html += `<div class="empty">${v.t === 'r' ? 'No recipe – found, mined or dropped by mobs.' : 'Not used in any recipe.'}</div>`;
   left.innerHTML = html; left.scrollTop = 0;
 }
 function coreView() {
   const by = {};
-  D.core.forEach(r => (by[r.core || 'beliebig'] = by[r.core || 'beliebig'] || []).push(r));
-  let h = `<h2>Furnace Core</h2><p class="hint">Der Furnace Core ist ein Mehrblock-Ofen aus dem Modpack. Werkzeuge, Waffen und Rüstungen aus Metall werden hier <b>gegossen</b> statt an der Werkbank gebaut: Das Muster kommt ins 3×3-Feld, und der Kern muss die angegebene Temperatur erreichen. Erze und Nuggets schmilzt du mit einer <b>Obsidian-Barrenform</b> zu Barren.</p>`;
-  h += `<div class="sect">Einschmelzen (${D.coreSmelt.length})</div>` + D.coreSmelt.map(coreSmeltCard).join('');
-  Object.keys(by).forEach(c => { h += `<div class="sect">Gießen – Kern: ${esc(c)} (${by[c].length})</div>` + by[c].map(coreCard).join(''); });
+  D.core.forEach(r => (by[r.core || 'any'] = by[r.core || 'any'] || []).push(r));
+  let h = `<h2>Furnace Core</h2><p class="hint">The Furnace Core is a multiblock furnace from this modpack. Metal tools, weapons and armor are <b>cast</b> here instead of crafted: the pattern goes into the 3×3 grid and the core has to reach the listed temperature. Ores and nuggets are melted into ingots with an <b>Obsidian Ingot Mould</b>. <a href="#guide/core">How to build it →</a></p>`;
+  h += `<div class="sect">Melting (${D.coreSmelt.length})</div>` + D.coreSmelt.map(coreSmeltCard).join('');
+  Object.keys(by).forEach(c => { h += `<div class="sect">Casting – core: ${esc(c)} (${by[c].length})</div>` + by[c].map(coreCard).join(''); });
   left.innerHTML = h; left.scrollTop = 0;
 }
 function home() {
-  left.innerHTML = `<h2>Rezeptbuch</h2>
-  <p class="hint">Alle Daten stammen direkt aus deiner MiTE-Jar: ${D.recipes.length} Werkbank-Rezepte, ${D.core.length} Furnace-Core-Gussrezepte, ${D.coreSmelt.length} Einschmelz-Rezepte, ${D.smelt.length} Ofen-Rezepte, ${listKeys.length} Items.</p>
-  <p class="hint"><b>Wichtig:</b> In diesem Modpack werden Metallwerkzeuge, Waffen und Rüstungen nicht an der Werkbank gebaut, sondern im <a href="#" data-goview="core">Furnace Core</a> gegossen.</p>
-  <p class="hint">Rechts ein Item anklicken: <kbd>Linksklick</kbd> zeigt, wie man es herstellt, <kbd>Rechtsklick</kbd> zeigt, wofür man es braucht. Mit der Maus über einem Item geht auch <kbd>R</kbd> / <kbd>U</kbd>. <kbd>Backspace</kbd> geht zurück.</p>
-  <div class="sect">Schnellstart</div>
+  left.innerHTML = `<h2>Recipe book</h2>
+  <p class="hint">All data comes straight from the MiTE game files: ${D.recipes.length} crafting recipes, ${D.core.length} Furnace Core casting recipes, ${D.coreSmelt.length} melting recipes, ${D.smelt.length} furnace recipes, ${listKeys.length} items.</p>
+  <p class="hint"><b>Important:</b> in this modpack metal tools, weapons and armor are not crafted at the workbench – they are cast in the <a href="#" data-goview="core">Furnace Core</a>. New here? Start with the <a href="#guide">Guides</a>.</p>
+  <p class="hint">Click an item on the right: <kbd>left click</kbd> shows how to make it, <kbd>right click</kbd> shows what it is used for. While hovering an item you can also press <kbd>R</kbd> / <kbd>U</kbd>. <kbd>Backspace</kbd> goes back.</p>
+  <div class="sect">Quick start</div>
   <div>${['Flint','Flint hatchet','Flint knife','Copper pickaxe','Copper ingot','Furnace','Iron Pickaxe','Mithril ingot']
      .map(n => listKeys.find(k => I[k].n === n)).filter(Boolean).map(k => `<div class="rc" style="padding:6px 10px">${slot([k,1])}<span class="rowit" data-k="${k}">${esc(I[k].n)}</span></div>`).join('')}</div>`;
 }
 let fuelSort = 'heat';
 function fuel() {
   const ks = listKeys.filter(k => I[k].burn).sort((a, b) => fuelSort === 'name' ? I[a].n.localeCompare(I[b].n) : (I[b][fuelSort] - I[a][fuelSort]) || (I[b].burn - I[a].burn));
-  left.innerHTML = `<h2>Brennstoffe</h2><p class="hint">Die Hitzestufe des Brennstoffs muss mindestens so hoch sein wie die, die das Rezept braucht. Außerdem muss der Ofen diese Hitze aushalten.</p>
-  <table class="fuel"><tr><th data-s="name">Item</th><th data-s="burn">Brenndauer</th><th data-s="heat">Hitze</th></tr>
-  ${ks.map(k => `<tr><td><span class="rowit" data-k="${k}">${slot([k,1])} ${esc(I[k].n)}</span></td><td>${I[k].burn} Ticks (${(I[k].burn/20).toFixed(1)} s)</td><td>${I[k].heat}</td></tr>`).join('')}</table>`;
+  left.innerHTML = `<h2>Fuels</h2><p class="hint">The fuel's heat level must be at least the heat the recipe needs, and the furnace must be able to handle that heat.</p>
+  <table class="fuel"><tr><th data-s="name">Item</th><th data-s="burn">Burn time</th><th data-s="heat">Heat</th></tr>
+  ${ks.map(k => `<tr><td><span class="rowit" data-k="${k}">${slot([k,1])} ${esc(I[k].n)}</span></td><td>${I[k].burn} ticks (${(I[k].burn/20).toFixed(1)} s)</td><td>${I[k].heat}</td></tr>`).join('')}</table>`;
 }
 function heat() {
-  let h = `<h2>Öfen &amp; Hitzestufen</h2><p class="hint">Jeder Ofen hat eine maximale Hitzestufe. Ein Rezept mit Hitze N braucht einen Ofen mit mindestens N und einen Brennstoff mit mindestens N.</p>`;
+  let h = `<h2>Furnaces &amp; heat levels</h2><p class="hint">Every furnace has a maximum heat level. A recipe with heat N needs a furnace with at least N and a fuel with at least N.</p>`;
   Object.keys(D.furnaces).sort().forEach(lv => {
-    h += `<div class="sect">Hitze ${lv}: ${D.furnaces[lv].map(esc).join(', ')}</div>`;
+    h += `<div class="sect">Heat ${lv}: ${D.furnaces[lv].map(esc).join(', ')}</div>`;
     const rs = D.smelt.filter(r => r.h == lv);
     h += rs.length ? rs.map(smeltCard).join('') : '<div class="hint">–</div>';
   });
@@ -292,11 +320,11 @@ function mc(s) {
 const tipLines = it => (it.tp || []).map(l => `<div class="tl">${mc(l)}</div>`).join('');
 function statLine(it) {
   const s = it.st || {}, a = [];
-  if (s.lvl != null) a.push(`Abbaustufe ${s.lvl}`);
-  if (s.dmg) a.push(`Schaden +${s.dmg}`);
-  if (s.dur) a.push(`Haltbarkeit ${s.dur}`);
-  if (s.reach) a.push(`Reichweite +${s.reach}`);
-  if (s.stack && s.stack !== 64) a.push(`stapelbar bis ${s.stack}`);
+  if (s.lvl != null) a.push(`Harvest level ${s.lvl}`);
+  if (s.dmg) a.push(`Damage +${s.dmg}`);
+  if (s.dur) a.push(`Durability ${s.dur}`);
+  if (s.reach) a.push(`Reach +${s.reach}`);
+  if (s.stack && s.stack !== 64) a.push(`stacks to ${s.stack}`);
   return a.join(' · ');
 }
 
@@ -307,17 +335,17 @@ const ACH = {}; D2.ach.forEach(a => ACH[a.id] = a);
 let achMode = 'tree';
 function achTip(a) {
   const par = a.p && ACH[a.p];
-  return `<div class="${a.s ? 'ay' : 'ag'}">${esc(a.n)}</div><div class="ad">${esc(a.d)}</div>${a.c ? `<div class="ac">Bedingung: ${esc(a.c)}</div>` : ''}${par ? `<div class="sub">Benötigt: ${esc(par.n)}</div>` : ''}`;
+  return `<div class="${a.s ? 'ay' : 'ag'}">${esc(a.n)}</div><div class="ad">${esc(a.d)}</div>${a.c ? `<div class="ac">Condition: ${esc(a.c)}</div>` : ''}${par ? `<div class="sub">Requires: ${esc(par.n)}</div>` : ''}`;
 }
 function achView() {
-  let h = `<h2>Achievements <span class="hint" style="font-weight:normal">(${D2.ach.length}, wie im Spiel – Maus drüber für Details, ziehen zum Verschieben)</span></h2>
-  <div class="chips"><span class="chip ${achMode==='tree'?'on':''}" data-am="tree">Baum</span><span class="chip ${achMode==='list'?'on':''}" data-am="list">Liste</span>
-  <input id="achq" placeholder="Achievement suchen …" style="margin-left:8px;padding:3px 8px;background:#1b1b22;border:1px solid #444;color:#eee;border-radius:4px"></div>`;
+  let h = `<h2>Achievements <span class="hint" style="font-weight:normal">(${D2.ach.length}, laid out like in-game – hover for details, drag to pan)</span></h2>
+  <div class="chips"><span class="chip ${achMode==='tree'?'on':''}" data-am="tree">Tree</span><span class="chip ${achMode==='list'?'on':''}" data-am="list">List</span>
+  <input id="achq" placeholder="Search achievements …" style="margin-left:8px;padding:3px 8px;background:#1b1b22;border:1px solid #444;color:#eee;border-radius:4px"></div>`;
   if (achMode === 'list') {
     const order = []; const kids = {}; D2.ach.forEach(a => (kids[a.p || 0] = kids[a.p || 0] || []).push(a));
     const walk = (p, d) => (kids[p] || []).sort((a, b) => a.y - b.y || a.x - b.x).forEach(a => { order.push([a, d]); walk(a.id, d + 1); });
     walk(0, 0);
-    h += `<table class="alist">${order.map(([a, d]) => `<tr class="arow" data-q="${esc((a.n + ' ' + a.d + ' ' + a.c).toLowerCase())}"><td>${slot([a.i, 1])}</td><td style="padding-left:${10 + d * 14}px"><b style="color:${a.s ? '#ffd54a' : '#7dff7d'}">${esc(a.n)}</b><div class="hint">${esc(a.d)}</div>${a.c ? `<div class="hint"><i>Bedingung: ${esc(a.c)}</i></div>` : ''}</td></tr>`).join('')}</table>`;
+    h += `<table class="alist">${order.map(([a, d]) => `<tr class="arow" data-q="${esc((a.n + ' ' + a.d + ' ' + a.c).toLowerCase())}"><td>${slot([a.i, 1])}</td><td style="padding-left:${10 + d * 14}px"><b style="color:${a.s ? '#ffd54a' : '#7dff7d'}">${esc(a.n)}</b><div class="hint">${esc(a.d)}</div>${a.c ? `<div class="hint"><i>Condition: ${esc(a.c)}</i></div>` : ''}</td></tr>`).join('')}</table>`;
     left.innerHTML = h; bindAchSearch(); return;
   }
   const xs = D2.ach.map(a => a.x), ys = D2.ach.map(a => a.y);
@@ -375,10 +403,10 @@ function oreStats(o) {
 function oreView() {
   const g = D2.ores.find(x => x.id === oreGrp) || D2.ores[0];
   const top = g.top, under = g.id === 'under';
-  let h = `<h2>Erz-Höhen <span class="hint" style="font-weight:normal">– berechnet aus dem Weltgenerator der Jar (Y = Höhe, F3 im Spiel)</span></h2>
+  let h = `<h2>Ore heights <span class="hint" style="font-weight:normal">– computed from the game\'s world generator (Y = height, see F3)</span></h2>
   <div class="chips">${D2.ores.map(x => `<span class="chip ${x.id === g.id ? 'on' : ''}" data-og="${x.id}" title="${esc(x.biomes.join(', '))}">${esc(x.n)}</span>`).join('')}
-  <span style="width:14px"></span><span class="chip ${!oreAbs ? 'on' : ''}" data-oa="0" title="Jedes Erz auf seine eigene Spitze skaliert – zeigt die Form">Form</span><span class="chip ${oreAbs ? 'on' : ''}" data-oa="1" title="Alle Erze auf dieselbe Skala – zeigt, wovon es mehr gibt">Menge</span></div>
-  <div class="hint" style="margin-bottom:8px">Biome: ${esc(g.biomes.join(', '))}${under ? ' · Erze werden nur in Stein platziert – oberhalb des Gesteins fallen sie weg.' : ''}</div>`;
+  <span style="width:14px"></span><span class="chip ${!oreAbs ? 'on' : ''}" data-oa="0" title="Each ore scaled to its own peak – shows where it is">Shape</span><span class="chip ${oreAbs ? 'on' : ''}" data-oa="1" title="All ores on the same scale – shows which is more common">Amount</span></div>
+  <div class="hint" style="margin-bottom:8px">Biomes: ${esc(g.biomes.join(', '))}${under ? ' · Ores only replace stone – anything rolled above the rock is lost.' : ''}</div>`;
   const os = g.ores, n = os.length, colW = 64, padL = 46, padT = 64, rowH = under ? 1.6 : 3.2, plotH = top * rowH, W = padL + n * colW + 16, H = padT + plotH + 22;
   const gmax = Math.max(...os.map(o => Math.max(...smooth(o.ys, 2))));
   let s = `<svg id="oremap" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">
@@ -390,7 +418,7 @@ function oreView() {
   <rect x="${padL}" y="${padT}" width="${n * colW}" height="${plotH}" fill="url(#shade)"/>`;
   const Y = y => padT + plotH - (y + 1) * rowH;
   for (let y = 0; y <= top; y += (under ? 32 : 16)) s += `<line x1="${padL - 4}" x2="${padL + n * colW}" y1="${Y(y) + rowH}" y2="${Y(y) + rowH}" stroke="#ffffff" stroke-opacity=".08"/><text class="ax" x="${padL - 8}" y="${Y(y) + rowH + 4}" text-anchor="end">${y}</text>`;
-  if (!under) s += `<line x1="${padL}" x2="${padL + n * colW}" y1="${Y(63)}" y2="${Y(63)}" stroke="#3f76e4" stroke-width="2" stroke-dasharray="6 4"/><text x="${padL + n * colW - 4}" y="${Y(63) - 4}" text-anchor="end" style="fill:#6f9bff;font-size:11px">Meeresspiegel Y 63</text>`;
+  if (!under) s += `<line x1="${padL}" x2="${padL + n * colW}" y1="${Y(63)}" y2="${Y(63)}" stroke="#3f76e4" stroke-width="2" stroke-dasharray="6 4"/><text x="${padL + n * colW - 4}" y="${Y(63) - 4}" text-anchor="end" style="fill:#6f9bff;font-size:11px">sea level Y 63</text>`;
   os.forEach((o, i) => {
     const cx = padL + i * colW + colW / 2, sm = smooth(o.ys, under ? 3 : 2), mx = oreAbs ? gmax : Math.max(...sm), half = colW / 2 - 4;
     let r = '', l = '';
@@ -405,9 +433,9 @@ function oreView() {
   s += `<line id="oreline" x1="${padL}" x2="${padL + n * colW}" y1="-10" y2="-10" stroke="#fff" stroke-opacity=".7"/><rect id="orehit" x="${padL}" y="${padT}" width="${n * colW}" height="${plotH}" fill="transparent"/></svg>`;
   const rows = os.map((o, i) => { const st = oreStats(o); return `<tr data-o="${i}"><td><span class="sw" style="background:${o.col}"></span>${esc(o.n)}</td><td><b>Y ${st.best}–${st.best + 7}</b></td><td>Y ${st.p10}–${st.p90}</td><td>Y ${st.lo}–${st.hi}</td><td><span class="bar"><i style="width:${Math.min(100, o.tot / Math.max(...os.map(x => x.tot)) * 100)}%;background:${o.col}"></i></span> ${o.tot}</td><td>${o.veins} × ~${o.vein}</td></tr>`; }).join('');
   h += `<div class="oregrid"><div>${s}</div><div style="flex:1;min-width:380px">
-    <table class="ores"><tr><th>Erz</th><th title="8 Ebenen mit den meisten Erzen (gestrichelter Rahmen)">Beste Höhe</th><th title="80 % der Erze liegen in diesem Bereich">80 % liegen bei</th><th>kommt vor</th><th title="Erzblöcke pro Chunk (16×16) im Schnitt">Blöcke/Chunk</th><th title="Adern pro Chunk × Blöcke pro Ader">Adern</th></tr>${rows}</table>
-    <p class="hint" style="margin-top:12px">So liest du die Grafik: Je breiter die Form, desto mehr Erz gibt es auf dieser Höhe. Der gestrichelte Rahmen zeigt die beste Höhe. Mit der Maus über die Grafik siehst du, was auf welcher Höhe liegt.<br>
-    Die Werte kommen direkt aus dem Weltgenerator (Höhenfunktion pro Erz, 40 000 Stichproben, Mengen aus dem Biom-Decorator). Höhlen, Schluchten und Wasser fressen in echt einen Teil davon weg.</p></div></div>`;
+    <table class="ores"><tr><th>Ore</th><th title="The 8 layers with the most ore (dashed box)">Best height</th><th title="80 % of this ore lies in this range">80 % between</th><th>Occurs</th><th title="Average ore blocks per chunk (16×16)">Blocks/chunk</th><th title="Veins per chunk × blocks per vein">Veins</th></tr>${rows}</table>
+    <p class="hint" style="margin-top:12px">How to read it: the wider the shape, the more ore at that height. The dashed box marks the best height. Hover the chart to see what is found at each Y level.<br>
+    Values come straight from the world generator (each ore's own height function sampled 40 000 times, amounts from the biome decorator). In a real world caves, ravines and water remove part of it.</p></div></div>`;
   left.innerHTML = h;
   const svg = document.getElementById('oremap'), hit = document.getElementById('orehit'), line = document.getElementById('oreline');
   hit.addEventListener('mousemove', e => {
@@ -415,7 +443,7 @@ function oreView() {
     line.setAttribute('y1', Y(y) + rowH / 2); line.setAttribute('y2', Y(y) + rowH / 2);
     const col = Math.floor((e.clientX - b.left - padL) / colW);
     const list = os.map((o, i) => [o, smooth(o.ys, 2)[y], i]).filter(x => x[1] > 0.0005).sort((a, c) => c[1] - a[1]);
-    tip.innerHTML = `<b>Y ${y}</b>${list.map(([o, v, i]) => `<div style="${i === col ? 'font-weight:700' : ''}"><span class="sw" style="background:${o.col}"></span>${esc(o.n)}: ${(v * 16).toFixed(2)} <span class="sub">pro Chunk (16 Ebenen)</span></div>`).join('') || '<div class="sub">hier kein Erz</div>'}`;
+    tip.innerHTML = `<b>Y ${y}</b>${list.map(([o, v, i]) => `<div style="${i === col ? 'font-weight:700' : ''}"><span class="sw" style="background:${o.col}"></span>${esc(o.n)}: ${(v * 16).toFixed(2)} <span class="sub">per chunk (16 layers)</span></div>`).join('') || '<div class="sub">no ore here</div>'}`;
     tip.style.display = 'block'; const x = Math.min(e.clientX + 16, innerWidth - tip.offsetWidth - 6), yy = Math.min(e.clientY + 12, innerHeight - tip.offsetHeight - 6); tip.style.left = x + 'px'; tip.style.top = yy + 'px';
     svg.classList.toggle('focus', col >= 0 && col < n); svg.querySelectorAll('.violin').forEach(v => v.classList.toggle('on', +v.dataset.o === col));
   });
@@ -428,6 +456,144 @@ document.addEventListener('click', e => {
   const am = e.target.closest('[data-am]'); if (am) { achMode = am.dataset.am; render(); return; }
 });
 
+// ================= Guides =================
+const K = n => Object.keys(I).find(k => I[k].n === n && hasRecipe.has(k)) || listKeys.find(k => I[k].n === n) || Object.keys(I).find(k => I[k].n === n);
+const cell = (k, mark) => k ? `<div class="slot it${mark ? ' mark' : ''}" data-k="${k}">${icon(k)}</div>` : `<div class="slot air" title="empty (air)"></div>`;
+const layerGrid = (rows, label) => `<div class="layer"><div class="lbl">${label}</div><div class="lg" style="grid-template-columns:repeat(${rows[0].length},44px)">${rows.flat().map(c => cell(c && c.k, c && c.m)).join('')}</div></div>`;
+const lgItem = (k, txt) => `<span style="display:flex;align-items:center;gap:6px">${k ? `<div class="slot it" data-k="${k}">${icon(k)}</div>` : '<div class="slot air"></div>'}${txt}</span>`;
+const GUIDES = [
+  {id: 'start', t: 'Getting started', d: 'What is different in MiTE and what to do first'},
+  {id: 'furnaces', t: 'Furnaces & heat', d: 'Which furnace smelts what'},
+  {id: 'core', t: 'Building the Furnace Core', d: '3×3×3 multiblock for casting tools'},
+  {id: 'alloy', t: 'Alloying (Bronze, Steel …)', d: 'Upgrading tools in the Smelting Furnace'},
+  {id: 'tools', t: 'Tool wear & quality', d: 'Why your pickaxe breaks so fast'},
+  {id: 'gravel', t: 'Metal from gravel', d: 'Nuggets without mining ore'},
+  {id: 'underworld', t: 'Getting to the Underworld', d: 'The deep portal and Element Obsidian'},
+];
+let coreSel = 'stone';
+function guideView(id) {
+  id = id || 'start';
+  let h = `<div class="guide"><h2>Guides</h2><div class="gnav">${GUIDES.map(g => `<div class="gcard ${g.id === id ? 'on' : ''}" data-guide="${g.id}"><b>${g.t}</b><span>${g.d}</span></div>`).join('')}</div>`;
+  h += (GUIDE_BODY[id] || GUIDE_BODY.start)();
+  left.innerHTML = h + '</div>'; left.scrollTop = 0;
+}
+const GUIDE_BODY = {
+  start: () => `<h3>Getting started</h3>
+    <p>MiTE (Minecraft is Too Easy) makes everything slower and harder. The most important differences in this pack:</p>
+    <ul>
+      <li><b>Tools have harvest levels.</b> Flint is level 1, copper/silver/bronze level 2, iron level 3, mithril 4, adamantium 5. A block needs a tool of at least its level. → <a href="#guide/tools">Tool wear</a></li>
+      <li><b>Metal tools, weapons and armor are cast in the Furnace Core</b>, not crafted at the workbench. → <a href="#guide/core">Furnace Core</a></li>
+      <li><b>Furnaces have heat levels.</b> Copper and iron ore need heat 2 (cobblestone furnace), mithril needs 3, adamantium 4. → <a href="#guide/furnaces">Furnaces</a></li>
+      <li><b>Gravel drops metal nuggets.</b> A safe way to your first metal. → <a href="#guide/gravel">Metal from gravel</a></li>
+      <li><b>Mithril and adamantium only exist in the Underworld.</b> → <a href="#guide/underworld">Underworld</a> and <a href="#ores/under">ore heights</a></li>
+    </ul>
+    <h3>Useful pages</h3>
+    <p><a href="#" data-goview="fuel">All fuels</a> · <a href="#" data-goview="heat">All furnace recipes by heat</a> · <a href="#" data-goview="core">All Furnace Core recipes</a></p>`,
+
+  furnaces: () => {
+    const rows = [
+      ['Campfire', 1, 'Cooking food, simple smelting'], ['Clay furnace', 1, 'Early smelting'], ['Sandstone furnace', 1, 'Early smelting'],
+      ['Furnace', 2, 'Copper, silver, gold, iron ore'], ['Smelting Furnace', 2, 'Like a furnace, plus a 2nd input slot for alloying'],
+      ['Obsidian furnace', 3, 'Mithril ore'], ['Netherrack furnace', 4, 'Adamantium ore']];
+    return `<h3>Furnaces & heat levels</h3>
+    <p>Every furnace has a <b>maximum heat level</b>. A recipe that needs heat N only works in a furnace that reaches at least N, and the fuel must burn at least that hot too (<a href="#" data-goview="fuel">fuel list</a>).</p>
+    <table><tr><th></th><th>Furnace</th><th>Heat</th><th>Good for</th></tr>
+    ${rows.map(([n, hv, t]) => { const k = K(n); return `<tr><td>${k ? `<div class="slot it" data-k="${k}">${icon(k)}</div>` : ''}</td><td>${esc(n)}</td><td><span class="badge heat">${hv}</span></td><td>${t}</td></tr>`; }).join('')}</table>
+    <div class="note">Most furnaces are crafted as a ring of 8 blocks with the middle empty (cobblestone → Furnace, obsidian → Obsidian furnace, netherrack → Netherrack furnace). Click a furnace to see its recipe.</div>
+    <p>The normal furnaces also have an extra <b>output</b> slot for by-products. Only the <b>Smelting Furnace</b> has a second <b>input</b> slot – that is the one for <a href="#guide/alloy">alloying</a>.</p>
+    <p><a href="#" data-goview="heat">→ All furnace recipes sorted by heat</a></p>`;
+  },
+
+  core: () => {
+    const T3 = {stone: {casing: '4:0', core: K('Stone Furnace Core'), n: 'Stone', temp: 'up to 3550 °C', what: 'copper, silver, gold, iron, bronze, hardstone, ancient metal'},
+                obsidian: {casing: '49:0', core: K('Obsidian Furnace Core'), n: 'Obsidian', temp: 'up to 4630 °C', what: 'everything above plus mithril'},
+                nether: {casing: '87:0', core: K('Nether Furnace Core'), n: 'Nether', temp: '6210 °C', what: 'adamantium'}};
+    const c = T3[coreSel], C = {k: c.casing}, X = {k: c.core, m: 1}, A = null;
+    return `<h3>Building the Furnace Core</h3>
+    <div class="chips">${Object.entries(T3).map(([id, x]) => `<span class="chip ${id === coreSel ? 'on' : ''}" data-coresel="${id}">${x.n} core</span>`).join('')}</div>
+    <p>The Furnace Core is a <b>hollow 3×3×3 cube</b>: 26 casing blocks around one empty block in the middle. The core block replaces the middle block of one side.</p>
+    <div class="legend">${lgItem(c.casing, esc(nm(c.casing)) + ' (casing)')}${lgItem(c.core, esc(nm(c.core)) + ' (core, faces you)')}${lgItem(null, 'empty / air')}</div>
+    <div class="row" style="margin:10px 0">
+      ${layerGrid([[C, C, C], [C, C, C], [C, C, C]], 'Bottom layer')}
+      ${layerGrid([[C, C, C], [C, A, C], [C, X, C]], 'Middle layer (seen from above)')}
+      ${layerGrid([[C, C, C], [C, C, C], [C, C, C]], 'Top layer')}
+    </div>
+    <ol>
+      <li>Craft the core: <a href="#r/${c.core}">${esc(nm(c.core))}</a> (8 × ${esc(nm(c.casing))} around a metal workbench).</li>
+      <li>Build the bottom 3×3 layer, then the middle ring (leave the center <b>empty</b> and one side-middle open), then the top 3×3 layer.</li>
+      <li><b>Place the core last</b> into the open side-middle spot, standing in front of it. When the structure is correct the whole cube turns into a furnace.</li>
+      <li>Open the core: put the 3×3 pattern in, add fuel and wait until the temperature is reached.</li>
+    </ol>
+    <table><tr><th>Core</th><th>Casing</th><th>Max temperature</th><th>Can cast / melt</th></tr>
+    ${Object.values(T3).map(x => `<tr><td>${x.core ? `<span class="rowit" data-k="${x.core}">${slot([x.core, 1])} ${esc(nm(x.core))}</span>` : ''}</td><td>${esc(nm(x.casing))}</td><td>${x.temp}</td><td>${x.what}</td></tr>`).join('')}</table>
+    <div class="note"><b>Ingots from ore and nuggets:</b> put an <a href="#r/${K('Obsidian Ingot Mould')}">Obsidian Ingot Mould</a> (flint knife + obsidian) into the core together with the ore or <b>9 nuggets</b>. Melting points: tin 232 °C, silver 962 °C, copper 1084 °C, iron 1535 °C, mithril 4630 °C, adamantium 6210 °C.</div>
+    <p><a href="#" data-goview="core">→ All Furnace Core recipes</a></p>`;
+  },
+
+  alloy: () => {
+    const sf = K('Smelting Furnace'), pk = K('Copper pickaxe'), tin = K('Tin Ingot'), coal = K('Coal'), bp = K('Bronze Pickaxe');
+    return `<h3>Alloying in the Smelting Furnace</h3>
+    <p>Only the <a href="#r/${sf}">Smelting Furnace</a> can alloy – it is the only furnace with a second input slot. Craft it from a furnace plus 4 copper ingots (or 4 silver, or 2 iron + 6 stone). It has heat 2.</p>
+    <div class="row"><div class="gui">
+      <span>top input:</span>${cell(pk)}<span style="grid-row:span 3;font-size:26px;color:#777">➜</span><div style="grid-row:span 3">${cell(bp)}</div>
+      <span>extra slot (left):</span>${cell(tin)}
+      <span>fuel:</span>${cell(coal)}
+    </div><div style="flex:1;min-width:260px">
+      <ol><li><b>Top:</b> a <b>brand-new</b> tool or armor piece.</li><li><b>Left:</b> the alloy ingredient.</li><li><b>Bottom:</b> fuel as usual.</li></ol>
+      <div class="warn"><b>Only unused tools work.</b> If the tool has lost even 1 durability point the slot refuses it (“Cannot smelt this item”). Alloy fresh tools right after casting them.</div>
+      <p>Quality and enchantments are kept.</p></div></div>
+    <table><tr><th>Base</th><th>+ ingredient</th><th>= result</th><th>Effect</th></tr>
+      <tr><td>Copper tool / armor</td><td>Tin ingots</td><td><b>Bronze</b></td><td>+25 % durability on tools, +50 % on armor</td></tr>
+      <tr><td>Silver tool / armor</td><td>Copper ingots</td><td><b>Silver-Copper</b></td><td>a bit more durable than bronze, +0.5 damage</td></tr>
+      <tr><td>Iron tool / armor</td><td>Carbon Crystal</td><td><b>High-Carbon Steel</b></td><td>+33 % durability, harvest level 3</td></tr></table>
+    <p>How much ingredient depends on the item (e.g. bronze pickaxe 2 tin, chestplate 6 tin). <b>Carbon Crystal</b> is smelted from a Block of Coal. Search “Bronze” or “High-Carbon” in the recipe book for all combinations.</p>`;
+  },
+
+  tools: () => `<h3>Tool wear & quality</h3>
+    <p>Every block costs <b>hardness × 100</b> durability with a pickaxe, but only <b>hardness × 67</b> with a war hammer. So a copper pickaxe (4800) breaks after only about 20 stone or 16 iron ore.</p>
+    <table><tr><th>Pickaxe</th><th>Durability</th><th>Stone</th><th>Copper / tin / silver ore</th><th>Iron ore</th></tr>
+      <tr><td>Copper</td><td>4800</td><td>20</td><td>19</td><td>16</td></tr><tr><td>Bronze</td><td>6000</td><td>25</td><td>24</td><td>20</td></tr>
+      <tr><td>Iron</td><td>9600</td><td>40</td><td>38</td><td>32</td></tr><tr><td>High-Carbon Steel</td><td>12800</td><td>53</td><td>51</td><td>42</td></tr>
+      <tr><td>Mithril</td><td>115200</td><td>480</td><td>460</td><td>384</td></tr></table>
+    <ul>
+      <li><b>Quality</b> multiplies durability: from Wretched ×0.5 up to Legendary ×3.5 (shown in the tooltip).</li>
+      <li>The witch curse <b>Equipment Decay</b> doubles all wear.</li>
+      <li>The <b>flint pickaxe</b> turns stone into gravel + flint flakes and can break coal ore, but loses 360 durability per coal ore (≈3 ores).</li>
+    </ul>
+    <div class="note"><b>Tips:</b> use a war hammer for ore – it lasts about 2.5× as many blocks as a pickaxe of the same metal. Don't waste metal pickaxes on stone – mine ore where it is exposed, and use the flint pickaxe for stone.</div>`,
+
+  gravel: () => {
+    const gr = '13:0';
+    return `<h3>Metal from gravel</h3>
+    <p>Digging <a href="#r/${gr}">gravel</a> has a chance to drop <b>copper, silver and gold nuggets</b> and, rarely, gem shards. Otherwise you get flint and flint flakes.</p>
+    <ol><li>Collect gravel with a shovel: river banks, lake and ocean floors, gravel hills.</li>
+      <li>Make your own: the flint pickaxe turns stone and cobblestone into gravel. Place it and dig it again for another chance.</li>
+      <li>Melt <b>9 nuggets</b> with an Obsidian Ingot Mould in the <a href="#guide/core">Furnace Core</a> into one ingot.</li></ol>
+    <div class="legend">${['956:0', '957:0', '371:0'].map(k => I[k] ? lgItem(k, esc(nm(k))) : '').join('')}</div>`;
+  },
+
+  underworld: () => {
+    const eo = K('Element Obsidian'), P = '90:0', B = '7:0', fl = K('Flint and Steel');
+    const F = {k: eo}, Pp = {k: P}, Bd = {k: B};
+    return `<h3>Getting to the Underworld</h3>
+    <p>The Underworld is reached through a <b>deep portal</b>: a portal frame like a Nether portal, but made of <a href="#r/${eo}">Element Obsidian</a> and built at the very bottom of the world, sitting on bedrock.</p>
+    <div class="row"><div>${layerGrid([[F, F, F, F], [F, Pp, Pp, F], [F, Pp, Pp, F], [F, Pp, Pp, F], [F, F, F, F], [Bd, Bd, Bd, Bd]], 'Side view')}</div>
+    <div style="flex:1;min-width:300px"><ol>
+      <li>Dig down until you reach bedrock.</li>
+      <li>Build a portal frame from <b>Element Obsidian</b> (like a Nether portal: 4 wide, 5 high, 2×3 opening). The <b>bottom row must be at Y 8 or lower</b> with bedrock right below it.</li>
+      <li>Light it with <a href="#r/${fl}">flint and steel</a> (fire or a spark).</li></ol>
+      <div class="warn">A deep portal made of <b>normal obsidian</b> does not light. And an Element Obsidian portal that is <b>not</b> deep does not light in the Overworld either.</div>
+      <p><b>Where to get Element Obsidian:</b> the <b>Pillager Leader</b> drops 12 when killed, and the <b>Double-mouthed Cauldron</b> turns obsidian into Element Obsidian.</p>
+      <p><b>From the Underworld:</b> a deep Element Obsidian portal (again Y ≤ 8 on bedrock) leads on to the <b>Nether</b>; a normal one leads back to the Overworld.</p></div></div>
+    <p>Down there you find <b>mithril and adamantium</b> and about 8× more ore per chunk than in the Overworld. <a href="#ores/under">→ Underworld ore heights</a></p>
+    <p class="hint">Read from the portal block code. Frame size is the usual Nether portal shape.</p>`;
+  },
+};
+document.addEventListener('click', e => {
+  const gc = e.target.closest('[data-guide]'); if (gc) { go({t: 'guide', k: gc.dataset.guide}); return; }
+  const cs = e.target.closest('[data-coresel]'); if (cs) { coreSel = cs.dataset.coresel; render(); return; }
+});
+
 // ---- events
 const tip = document.getElementById('tip');
 let hoverK = null;
@@ -438,7 +604,7 @@ document.addEventListener('mouseover', e => {
   const el = e.target.closest('[data-k]'); hoverK = el ? el.dataset.k : null;
   if (!el) { tip.style.display = 'none'; return; }
   const it = I[hoverK] || {};
-  tip.innerHTML = `${esc(nm(hoverK))}${isWild(hoverK) ? ' <span class="sub">(beliebige Variante)</span>' : ''}${tipLines(it)}${statLine(it) ? `<div class="stt">${statLine(it)}</div>` : ''}<div class="sub">#${esc(hoverK)}${it.burn ? ` · Brennstoff (Hitze ${it.heat})` : ''}${it.temp != null ? ` · ${it.temp} °C` : ''}</div><div class="blue">MiTE: Breaking Everything</div>`;
+  tip.innerHTML = `${esc(nm(hoverK))}${isWild(hoverK) ? ' <span class="sub">(any variant)</span>' : ''}${tipLines(it)}${statLine(it) ? `<div class="stt">${statLine(it)}</div>` : ''}<div class="sub">#${esc(hoverK)}${it.burn ? ` · fuel (heat ${it.heat})` : ''}${it.temp != null ? ` · ${it.temp} °C` : ''}</div><div class="blue">MiTE: Breaking Everything</div>`;
   tip.style.display = 'block';
 });
 document.addEventListener('mousemove', e => {
@@ -464,11 +630,8 @@ document.addEventListener('keydown', e => {
 });
 function back() { if (hist.length) { cur = hist.pop(); render(); } }
 document.getElementById('bBack').onclick = back;
-document.getElementById('bFuel').onclick = () => go({t: 'fuel'});
-document.getElementById('bHeat').onclick = () => go({t: 'heat'});
-document.getElementById('bCore').onclick = () => go({t: 'core'});
-document.getElementById('bOre').onclick = () => go({t: 'ores', k: oreGrp});
-document.getElementById('bAch').onclick = () => go({t: 'ach'});
+document.querySelectorAll('#tabs .tab').forEach(b => b.onclick = () => go(b.dataset.tab === 'ores' ? {t: 'ores', k: oreGrp} : {t: b.dataset.tab}));
+q.addEventListener('input', () => { if (document.body.classList.contains('wide')) go({t: 'home'}); });
 
 function fromHash() {
   const m = location.hash.match(/^#(\w+)(?:\/(.+))?/);
