@@ -165,6 +165,8 @@
     .guide .row { flex-direction:column; gap:14px; } .guide .row > div { min-width:0 !important; flex:none !important; max-width:100%; overflow-x:auto; } .layer { overflow-x:auto; }
   }
   @media (max-width: 900px) { main { flex-direction:column; } #right { max-width:none; flex:1 1 50%; border-left:0; border-top:1px solid #000; } }
+.mob{display:block;width:64px;height:64px;background:#5b7196;border-radius:6px;margin:2px 0}
+@media(max-width:700px){.mob{width:48px;height:48px}}
 </style>
 </head>
 <body>
@@ -714,55 +716,54 @@ const GUIDE_BODY = {
   },
 
   monsters: () => {
-    const dot = c => `<span style="display:inline-block;width:18px;height:18px;border-radius:4px;background:${c};border:1px solid rgba(255,255,255,.35);vertical-align:middle"></span>`;
-    const pic = k => cell(k);
+    const mob = (f, n) => `<img class="mob" src="mobs/${f}.png" alt="${n}" title="${n}" width="64" height="64">`;
     return `<h3>Quick answer</h3>
     <p>Some monsters are <b>completely immune</b> to normal weapons. If your hits do nothing, look here:</p>
     <table><tr><th></th><th>Monster</th><th>What works</th></tr>
-      <tr><td>${dot('#7d7d7d')}</td><td><b>Grey Slime</b></td><td>Silver-copper or enchanted weapon, snowballs, lava</td></tr>
-      <tr><td>${dot('#252015')}</td><td><b>Black Slime</b></td><td>Same as grey, plus <b>fire</b></td></tr>
-      <tr><td>${pic('4:0')}</td><td><b>Earth Elemental</b> (walking stone)</td><td><b>Pickaxe or war hammer</b>, explosions</td></tr>
-      <tr><td>${pic('49:0')}</td><td><b>Obsidian Golem</b></td><td>Only an <b>iron or better pickaxe</b>, explosions</td></tr>
-      <tr><td>${pic('1029:0')}</td><td><b>White Ghoul</b></td><td>Silver, silver-copper or enchanted weapon, fire, lava</td></tr>
-      <tr><td>${pic('1029:0')}</td><td><b>Black Ghoul, Shadow Bat</b></td><td>Silver, silver-copper or enchanted weapon, sunlight</td></tr>
-      <tr><td>${pic('332:0')}</td><td><b>Fire Elemental, Blaze</b></td><td>Snowballs, water, enchanted weapon without Fire Aspect</td></tr></table>
+      <tr><td>${mob('ooze', 'Grey Slime')}</td><td><b>Grey Slime</b></td><td>Silver-copper or enchanted weapon, snowballs, lava</td></tr>
+      <tr><td>${mob('pudding', 'Black Slime')}</td><td><b>Black Slime</b></td><td>Same as grey, plus <b>fire</b></td></tr>
+      <tr><td>${mob('stone', 'Earth Elemental')}</td><td><b>Earth Elemental</b> (walking stone)</td><td><b>Pickaxe or war hammer</b>, explosions</td></tr>
+      <tr><td>${mob('golem', 'Obsidian Golem')}</td><td><b>Obsidian Golem</b></td><td>Only an <b>iron or better pickaxe</b>, explosions</td></tr>
+      <tr><td>${mob('wight', 'White Ghoul')}</td><td><b>White Ghoul</b></td><td>Silver, silver-copper or enchanted weapon, fire, lava</td></tr>
+      <tr><td>${mob('shadow', 'Black Ghoul')}${mob('nightwing', 'Shadow Bat')}</td><td><b>Black Ghoul, Shadow Bat</b></td><td>Silver, silver-copper or enchanted weapon, sunlight</td></tr>
+      <tr><td>${mob('blaze', 'Blaze')}</td><td><b>Fire Elemental, Blaze</b></td><td>Snowballs, water, enchanted weapon without Fire Aspect</td></tr></table>
     <div class="note"><b>Best all-round choice:</b> a <a href="#r/2384:0">Silver-Copper Sword</a> hurts grey and black slimes and all three silver-only monsters. Keep a pickaxe next to it for stone monsters.</div>
     <h3>Slimes</h3>
     <table><tr><th></th><th>Slime</th><th>Damage (small / medium / big)</th><th>Weak to</th><th>Where</th></tr>
-      <tr><td>${dot('#64a853')}</td><td><b>Slime</b> (green)</td><td>1 / 2 / 4</td><td>any weapon</td><td>not on bare stone</td></tr>
-      <tr><td>${dot('#9f7d49')}</td><td><b>Brown Slime</b></td><td>2 / 4 / 8</td><td>any weapon</td><td>caves</td></tr>
-      <tr><td>${dot('#a63c37')}</td><td><b>Red Slime</b></td><td>3 / 6 / 12, slows you</td><td>any weapon</td><td>caves, Y 40 and below</td></tr>
-      <tr><td>${dot('#7d7d7d')}</td><td><b>Grey Slime</b></td><td>3 / 6 / 12</td><td>silver-copper, enchanted, snowballs, lava</td><td>caves, Y 32 and below</td></tr>
-      <tr><td>${dot('#252015')}</td><td><b>Black Slime</b></td><td>4 / 8 / 16</td><td>same, plus fire</td><td>caves, Y 24 and below</td></tr></table>
+      <tr><td>${mob('slime', 'Slime')}</td><td><b>Slime</b> (green)</td><td>1 / 2 / 4</td><td>any weapon</td><td>not on bare stone</td></tr>
+      <tr><td>${mob('jelly', 'Brown Slime')}</td><td><b>Brown Slime</b></td><td>2 / 4 / 8</td><td>any weapon</td><td>caves</td></tr>
+      <tr><td>${mob('blob', 'Red Slime')}</td><td><b>Red Slime</b></td><td>3 / 6 / 12, slows you</td><td>any weapon</td><td>caves, Y 40 and below</td></tr>
+      <tr><td>${mob('ooze', 'Grey Slime')}</td><td><b>Grey Slime</b></td><td>3 / 6 / 12</td><td>silver-copper, enchanted, snowballs, lava</td><td>caves, Y 32 and below</td></tr>
+      <tr><td>${mob('pudding', 'Black Slime')}</td><td><b>Black Slime</b></td><td>4 / 8 / 16</td><td>same, plus fire</td><td>caves, Y 24 and below</td></tr></table>
     <p>They have 1, 4 or 16 health depending on size. Medium and big ones split into 2–4 smaller ones. All of them also live in the Underworld.</p>
     <div class="warn"><b>Grey and black slimes eat your gear.</b> Their acid damages every weapon that hits them and can eat your armor too. Mithril and adamantium are safe. Plain silver does <b>not</b> hurt them, only silver-copper does.</div>
     <div class="note"><b>Cheap trick:</b> each snowball deals 1 damage and costs no durability. 16 snowballs kill a big slime, 4 a medium one.</div>
     <h3>Stone monsters and golems</h3>
     <table><tr><th></th><th>Monster</th><th>Health / damage</th><th>Tool</th></tr>
-      <tr><td>${pic('4:0')}</td><td><b>Earth Elemental, stone</b><br><span class="hint">caves, Y 40 and below; some hill biomes above Y 50</span></td><td>30 / 12<br>Hard: 60 / 14</td><td>any pickaxe, even flint, or any war hammer</td></tr>
-      <tr><td>${pic('49:0')}</td><td><b>Earth Elemental, obsidian</b><br><span class="hint">on obsidian</span></td><td>30 / 12<br>Hard: 70 / 16</td><td>iron or better pickaxe or war hammer</td></tr>
-      <tr><td>${pic('87:0')}</td><td><b>Earth Elemental, netherrack</b><br><span class="hint">Nether</span></td><td>30 / 12<br>Hard: 90 / 16</td><td>copper or better pickaxe or war hammer</td></tr>
-      <tr><td>${pic('82:0')}</td><td><b>Clay Golem</b><br><span class="hint">on clay</span></td><td>30 / 6<br>Hard: 40 / 7</td><td>any weapon</td></tr>
-      <tr><td>${pic('49:0')}</td><td><b>Obsidian Golem</b><br><span class="hint">caves, Y 40 and below</span></td><td>80 / 12</td><td>iron, steel, mithril or adamantium <b>pickaxe</b>; an iron war hammer does nothing</td></tr></table>
+      <tr><td>${mob('stone', 'Earth Elemental, stone')}</td><td><b>Earth Elemental, stone</b><br><span class="hint">caves, Y 40 and below; some hill biomes above Y 50</span></td><td>30 / 12<br>Hard: 60 / 14</td><td>any pickaxe, even flint, or any war hammer</td></tr>
+      <tr><td>${mob('obsidian', 'Earth Elemental, obsidian')}</td><td><b>Earth Elemental, obsidian</b><br><span class="hint">on obsidian</span></td><td>30 / 12<br>Hard: 70 / 16</td><td>iron or better pickaxe or war hammer</td></tr>
+      <tr><td>${mob('netherrack', 'Earth Elemental, netherrack')}</td><td><b>Earth Elemental, netherrack</b><br><span class="hint">Nether</span></td><td>30 / 12<br>Hard: 90 / 16</td><td>copper or better pickaxe or war hammer</td></tr>
+      <tr><td>${mob('clay', 'Clay Golem')}</td><td><b>Clay Golem</b><br><span class="hint">on clay</span></td><td>30 / 6<br>Hard: 40 / 7</td><td>any weapon</td></tr>
+      <tr><td>${mob('golem', 'Obsidian Golem')}</td><td><b>Obsidian Golem</b><br><span class="hint">caves, Y 40 and below</span></td><td>80 / 12</td><td>iron, steel, mithril or adamantium <b>pickaxe</b>; an iron war hammer does nothing</td></tr></table>
     <div class="warn"><b>Fire makes them worse.</b> An Earth Elemental heated by fire or lava glows and can set you on fire. A Clay Golem hardens and then needs a pickaxe, war hammer or axe.</div>
     <h3>Undead and shadows</h3>
-    <table><tr><th>Monster</th><th>Special</th><th>What works</th></tr>
-      <tr><td><b>Zombies</b></td><td>dig towards you</td><td>any weapon, plain silver +25 %</td></tr>
-      <tr><td><b>Skeletons</b></td><td>–</td><td><b>club or war hammer deals double damage</b>, silver +25 %. A silver war hammer gets both.</td></tr>
-      <tr><td><b>Variant Skeleton Lord</b> (Underworld)</td><td>200 health, immune to arrows and thrown items</td><td>melee: club or war hammer</td></tr>
-      <tr><td><b>Revenant</b></td><td>30 health (Hard 60)</td><td>any weapon, silver +25 %</td></tr>
-      <tr><td><b>Ghoul</b></td><td>its hit slows you strongly</td><td>any weapon, <b>no</b> silver bonus</td></tr>
-      <tr><td><b>White Ghoul</b></td><td>can drain your XP</td><td>silver, silver-copper, enchanted, fire, lava</td></tr>
-      <tr><td><b>Black Ghoul</b></td><td>drains your food, heals in the dark</td><td>silver, silver-copper, enchanted; sunlight kills it</td></tr>
-      <tr><td><b>Shadow Bat</b></td><td>heals in the dark</td><td>silver, silver-copper, enchanted; sunlight kills it</td></tr></table>
+    <table><tr><th></th><th>Monster</th><th>Special</th><th>What works</th></tr>
+      <tr><td>${mob('zombie', 'Zombies')}</td><td><b>Zombies</b></td><td>dig towards you</td><td>any weapon, plain silver +25 %</td></tr>
+      <tr><td>${mob('skeleton', 'Skeletons')}</td><td><b>Skeletons</b></td><td>–</td><td><b>club or war hammer deals double damage</b>, silver +25 %. A silver war hammer gets both.</td></tr>
+      <tr><td>${mob('lord', 'Variant Skeleton Lord')}</td><td><b>Variant Skeleton Lord</b> (Underworld)</td><td>200 health, immune to arrows and thrown items</td><td>melee: club or war hammer</td></tr>
+      <tr><td>${mob('revenant', 'Revenant')}</td><td><b>Revenant</b></td><td>30 health (Hard 60)</td><td>any weapon, silver +25 %</td></tr>
+      <tr><td>${mob('ghoul', 'Ghoul')}</td><td><b>Ghoul</b></td><td>its hit slows you strongly</td><td>any weapon, <b>no</b> silver bonus</td></tr>
+      <tr><td>${mob('wight', 'White Ghoul')}</td><td><b>White Ghoul</b></td><td>can drain your XP</td><td>silver, silver-copper, enchanted, fire, lava</td></tr>
+      <tr><td>${mob('shadow', 'Black Ghoul')}</td><td><b>Black Ghoul</b></td><td>drains your food, heals in the dark</td><td>silver, silver-copper, enchanted; sunlight kills it</td></tr>
+      <tr><td>${mob('nightwing', 'Shadow Bat')}</td><td><b>Shadow Bat</b></td><td>heals in the dark</td><td>silver, silver-copper, enchanted; sunlight kills it</td></tr></table>
     <h3>Other special ones</h3>
-    <table><tr><th>Monster</th><th>What to know</th></tr>
-      <tr><td><b>Magma Cube</b></td><td>Only pickaxe, war hammer, snowballs, water or explosions work.</td></tr>
-      <tr><td><b>Fire Elemental, Blaze</b></td><td>A snowball deals 3 damage. Fire Aspect weapons and Flame bows do nothing.</td></tr>
-      <tr><td><b>Phase Spider</b></td><td>Teleports away from your hits a few times before you can hurt it. Keep hitting.</td></tr>
-      <tr><td><b>Invisible Stalker</b></td><td>Hard to see, but any weapon works.</td></tr>
-      <tr><td><b>Explosive Silverfish</b></td><td>Explodes when killed. Snowballs or water prevent the explosion.</td></tr>
-      <tr><td><b>Cave, Wood and Black Widow Spiders</b></td><td>Their bite is poisonous.</td></tr></table>
+    <table><tr><th></th><th>Monster</th><th>What to know</th></tr>
+      <tr><td>${mob('magma', 'Magma Cube')}</td><td><b>Magma Cube</b></td><td>Only pickaxe, war hammer, snowballs, water or explosions work.</td></tr>
+      <tr><td>${mob('blaze', 'Blaze')}</td><td><b>Fire Elemental, Blaze</b></td><td>A snowball deals 3 damage. Fire Aspect weapons and Flame bows do nothing.</td></tr>
+      <tr><td>${mob('phase', 'Phase Spider')}</td><td><b>Phase Spider</b></td><td>Teleports away from your hits a few times before you can hurt it. Keep hitting.</td></tr>
+      <tr><td></td><td><b>Invisible Stalker</b></td><td>Hard to see, but any weapon works.</td></tr>
+      <tr><td>${mob('netherspawn', 'Explosive Silverfish')}</td><td><b>Explosive Silverfish</b></td><td>Explodes when killed. Snowballs or water prevent the explosion.</td></tr>
+      <tr><td>${mob('cave', 'Cave Spider')}</td><td><b>Cave, Wood and Black Widow Spiders</b></td><td>Their bite is poisonous.</td></tr></table>
     <p class="hint">Immunities, values and spawn heights are read from the game code, not tested in-game. “Enchanted” means the weapon has any enchantment; arrows count if the bow is enchanted.</p>`;
   },
 
