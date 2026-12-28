@@ -516,10 +516,12 @@ const GROUPS = [['basics', 'First steps'], ['metal', 'Metalworking'], ['food', '
 const GUIDES = [
   {id: 'start', g: 'basics', i: K('Flint hatchet'), t: 'Getting started', d: 'What is different in MiTE'},
   {id: 'gravel', g: 'basics', i: '13:0', t: 'Metal from gravel', d: 'Nuggets without mining ore', s: ['Dig gravel with a shovel to find copper, silver and gold nuggets.', 'Melt 9 nuggets into 1 ingot in the Furnace Core.']},
+  {id: 'hearts', g: 'basics', i: '322:0', t: 'Hearts and XP', d: 'At which levels you get more hearts', s: ['You start with 3 hearts and can reach 10.', 'The first extra heart comes at level 5.']},
   {id: 'tools', g: 'basics', i: K('Copper pickaxe'), t: 'Tool wear and quality', d: 'Why your pickaxe breaks so fast', s: ['A copper pickaxe lasts for about 20 stone.', 'Use a war hammer for ore and a flint pickaxe for stone.']},
   {id: 'furnaces', g: 'metal', i: K('Furnace'), t: 'Furnaces and heat', d: 'Which furnace smelts what', s: ['Furnace and fuel must both reach the heat of the recipe.', 'Copper and iron need heat 2, mithril 3, adamantium 4.']},
   {id: 'core', g: 'metal', i: K('Stone Furnace Core'), t: 'Building the Furnace Core', d: 'The 3×3×3 furnace for metal tools', s: ['Build a hollow 3×3×3 cube and leave the center empty.', 'Place the core block last, in the middle of one side.']},
   {id: 'alloy', g: 'metal', i: K('Bronze Pickaxe'), t: 'Alloying', d: 'Bronze, silver-copper and steel', s: ['Only the Smelting Furnace can alloy.', 'Only unused tools and armor are accepted.']},
+  {id: 'anvil', g: 'metal', i: '958:0', t: 'Anvil and repairing', d: 'Cheap repairs with nuggets', s: ['A full repair costs 2 nuggets per ingot in the tool.', 'An iron anvil lasts for about 41 full iron pickaxe repairs.']},
   {id: 'animals', g: 'food', i: '344:0', t: 'Animals', d: 'Why they turn grey and how to keep them safe', s: ['Every animal needs food, normal water and space, outdoors.', 'Put a wooden fence nearby, or animals can disappear.', 'Fences do not stop zombies. A floating platform does.']},
   {id: 'farming', g: 'food', i: '296:0', t: 'Farming crops', d: 'Growth, blight and trampling', s: ['Full daylight, normal water within 4 blocks, different crops in alternating rows.', 'Remove blighted plants at once.', 'Walking on crops is fine, jumping is not.']},
   {id: 'monsters', g: 'explore', i: '397:2', t: 'Monsters', d: 'Slimes, golems, undead and what hurts them', s: ['Grey and black slimes: hit them with an enchanted or silver-copper weapon, or throw snowballs.', 'Stone monsters (Earth Elementals): only a pickaxe or war hammer works, not a sword.', 'White Ghouls, Black Ghouls and Shadow Bats need silver. Plain silver also deals +25 % to undead.']},
@@ -637,6 +639,43 @@ const GUIDE_BODY = {
       <tr><td>Iron tool / armor</td><td>Carbon Crystal</td><td><b>High-Carbon Steel</b></td><td>+33 % durability, harvest level 3</td></tr></table>
     <p>How much ingredient depends on the item (e.g. bronze pickaxe 2 tin, chestplate 6 tin). <b>Carbon Crystal</b> is smelted from a Block of Coal. Search “Bronze” or “High-Carbon” in the recipe book for all combinations.</p>`;
   },
+
+  hearts: () => `<h3>When you get more hearts</h3>
+    <p>You start with <b>3 hearts</b>. Certain XP levels give you <b>one more heart each</b>, up to 10. The levels depend on the difficulty of the world.</p>
+    <table><tr><th>Hearts</th><th>Easy</th><th>Hard</th></tr>
+      <tr><td><b>3</b></td><td>Start</td><td>Start</td></tr>
+      <tr><td><b>4</b></td><td>Level 5<br><span class="hint">200 XP</span></td><td>Level 5<br><span class="hint">200 XP</span></td></tr>
+      <tr><td><b>5</b></td><td>Level 10<br><span class="hint">650 XP</span></td><td>Level 15<br><span class="hint">1,350 XP</span></td></tr>
+      <tr><td><b>6</b></td><td>Level 15<br><span class="hint">1,350 XP</span></td><td>Level 25<br><span class="hint">3,500 XP</span></td></tr>
+      <tr><td><b>7</b></td><td>Level 20<br><span class="hint">2,300 XP</span></td><td>Level 30<br><span class="hint">4,950 XP</span></td></tr>
+      <tr><td><b>8</b></td><td>Level 25<br><span class="hint">3,500 XP</span></td><td>Level 35<br><span class="hint">6,650 XP</span></td></tr>
+      <tr><td><b>9</b></td><td>Level 30<br><span class="hint">4,950 XP</span></td><td>Level 40<br><span class="hint">8,600 XP</span></td></tr>
+      <tr><td><b>10</b></td><td>Level 35<br><span class="hint">6,650 XP</span></td><td>Level 45<br><span class="hint">10,800 XP</span></td></tr></table>
+    <p class="hint">XP = total amount needed from zero.</p>
+    <div class="warn"><b>Your current level counts.</b> If you drop below a step, for example by dying or enchanting, that heart is gone until you reach the level again. You always keep at least 3 hearts, even with a negative level.</div>
+    <p class="hint">Read from the game code, not tested in-game.</p>`,
+
+  anvil: () => `<h3>Repairing with nuggets</h3>
+    <p>Put the damaged item on the left and <b>nuggets of the same metal</b> on the right. Repairs cost <b>no XP</b> and about 78 % less metal than a new tool. Enchanted tools and armor can be repaired too.</p>
+    <table><tr><th></th><th>Tool</th><th>Full repair</th><th>New tool</th></tr>
+      <tr><td><div style="display:flex;flex-wrap:wrap;gap:4px">${'256:0 1036:0 1178:0'.split(" ").map(k => cell(k)).join("")}</div></td><td>Shovel, dagger, hand axe</td><td><b>2 nuggets</b></td><td>1 ingot (9 nuggets)</td></tr>
+      <tr><td><div style="display:flex;flex-wrap:wrap;gap:4px">${'267:0 292:0 1014:0'.split(" ").map(k => cell(k)).join("")}</div></td><td>Sword, hoe, scythe, shears</td><td><b>4 nuggets</b></td><td>2 ingots (18 nuggets)</td></tr>
+      <tr><td><div style="display:flex;flex-wrap:wrap;gap:4px">${'257:0 258:0'.split(" ").map(k => cell(k)).join("")}</div></td><td>Pickaxe, axe</td><td><b>6 nuggets</b></td><td>3 ingots (27 nuggets)</td></tr>
+      <tr><td><div style="display:flex;flex-wrap:wrap;gap:4px">${'1000:0 1007:0'.split(" ").map(k => cell(k)).join("")}</div></td><td>Mattock, battle axe</td><td><b>8 nuggets</b></td><td>4 ingots (36 nuggets)</td></tr>
+      <tr><td><div style="display:flex;flex-wrap:wrap;gap:4px">${'993:0'.split(" ").map(k => cell(k)).join("")}</div></td><td>War hammer</td><td><b>10 nuggets</b></td><td>5 ingots (45 nuggets)</td></tr></table>
+    <div class="note"><b>Worth it?</b> An anvil costs 31 ingots (3 blocks and 4 ingots). An <a href="#r/145:0">Iron Anvil</a> lasts for about 41 full repairs of an iron pickaxe and has paid for itself after about 14.</div>
+    <h3>What else it can do</h3>
+    <ul>
+      <li><b>Combine two damaged items of the same kind:</b> the remaining durability is added up, without a bonus. Only works if both are unenchanted.</li>
+      <li><b><a href="#r/403:0">Enchanted books</a>:</b> put them on gear that has no enchantments yet.</li>
+      <li><b><a href="#r/1214:0">Bottle of disenchanting</a>:</b> removes the enchantments.</li>
+      <li><b>Rename</b> items.</li></ul>
+    <h3>What to watch out for</h3>
+    <ul>
+      <li><b>Metal:</b> the anvil must be at least as strong as the item. A copper anvil cannot repair iron, an iron anvil can repair both.</li>
+      <li><b>Quality:</b> you can only repair a high-quality item if you could craft that quality yourself, so you need enough levels.</li>
+      <li><b>Wear:</b> every repair wears the anvil down until it breaks.</li></ul>
+    <p class="hint">Read from the game code, not tested in-game.</p>`,
 
   tools: () => `<h3>How many blocks a pickaxe lasts</h3>
     <p>Every block costs <b>hardness × 100</b> durability with a pickaxe, but only <b>hardness × 67</b> with a war hammer. So a copper pickaxe (4800) breaks after only about 20 stone or 16 iron ore.</p>
