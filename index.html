@@ -508,7 +508,7 @@ const K = n => Object.keys(I).find(k => I[k].n === n && hasRecipe.has(k)) || lis
 const cell = (k, mark) => k ? `<div class="slot it${mark ? ' mark' : ''}" data-k="${k}">${icon(k)}</div>` : `<div class="slot air" title="empty (air)"></div>`;
 const layerGrid = (rows, label) => `<div class="layer"><div class="lbl">${label}</div><div class="lg" style="grid-template-columns:repeat(${rows[0].length},max-content)">${rows.flat().map(c => cell(c && c.k, c && c.m)).join('')}</div></div>`;
 const lgItem = (k, txt) => `<span style="display:flex;align-items:center;gap:6px">${k ? `<div class="slot it" data-k="${k}">${icon(k)}</div>` : '<div class="slot air"></div>'}${txt}</span>`;
-const GROUPS = [['basics', 'First steps'], ['metal', 'Metalworking'], ['food', 'Food and animals'], ['explore', 'Exploring']];
+const GROUPS = [['basics', 'First steps'], ['metal', 'Metalworking'], ['food', 'Food and animals'], ['explore', 'Exploring and monsters']];
 // i = icon, s = "In short" box
 const GUIDES = [
   {id: 'start', g: 'basics', i: K('Flint hatchet'), t: 'Getting started', d: 'What is different in MiTE'},
@@ -519,6 +519,7 @@ const GUIDES = [
   {id: 'alloy', g: 'metal', i: K('Bronze Pickaxe'), t: 'Alloying', d: 'Bronze, silver-copper and steel', s: ['Only the Smelting Furnace can alloy.', 'Only unused tools and armor are accepted.']},
   {id: 'animals', g: 'food', i: '344:0', t: 'Animals', d: 'Why they turn grey and how to keep them safe', s: ['Every animal needs food, normal water and space, outdoors.', 'Put a wooden fence nearby, or animals can disappear.', 'Fences do not stop zombies. A floating platform does.']},
   {id: 'farming', g: 'food', i: '296:0', t: 'Farming crops', d: 'Growth, blight and trampling', s: ['Full daylight, normal water within 4 blocks, different crops in alternating rows.', 'Remove blighted plants at once.', 'Walking on crops is fine, jumping is not.']},
+  {id: 'monsters', g: 'explore', i: '397:2', t: 'Monsters', d: 'Slimes, golems, undead and what hurts them', s: ['Grey and black slimes: hit them with an enchanted or silver-copper weapon, or throw snowballs.', 'Stone monsters (Earth Elementals): only a pickaxe or war hammer works, not a sword.', 'White Ghouls, Black Ghouls and Shadow Bats need silver. Plain silver also deals +25 % to undead.']},
   {id: 'underworld', g: 'explore', i: K('Element Obsidian'), t: 'Getting to the Underworld', d: 'The deep portal and Element Obsidian', s: ['Build a portal from Element Obsidian, directly on bedrock.', 'A deep portal made of normal obsidian does not light.']},
 ];
 const REFS = [['fuel', '263:0', 'All fuels', 'Burn time and heat'], ['heat', K('Obsidian furnace'), 'Furnace recipes', 'Sorted by heat level'], ['core', K('Obsidian Ingot Mould'), 'Furnace Core recipes', 'Casting and melting']];
@@ -710,6 +711,59 @@ const GUIDE_BODY = {
       <p>Rule of thumb: about 4×4 blocks per animal, so 12×12 for 8–9 animals. Chickens are the easiest start.</p></div></div>
     <p>On the ground, use a cobblestone wall 2 high with an outward overhang against spiders, light the area, and put a wooden fence post inside so the animals don't despawn.</p>
     <p class="hint">Needs, targets and digging are read from the game code. Pen designs are recommendations and not tested in-game.</p>`;
+  },
+
+  monsters: () => {
+    const dot = c => `<span style="display:inline-block;width:18px;height:18px;border-radius:4px;background:${c};border:1px solid rgba(255,255,255,.35);vertical-align:middle"></span>`;
+    const pic = k => cell(k);
+    return `<h3>Quick answer</h3>
+    <p>Some monsters are <b>completely immune</b> to normal weapons. If your hits do nothing, look here:</p>
+    <table><tr><th></th><th>Monster</th><th>What works</th></tr>
+      <tr><td>${dot('#7d7d7d')}</td><td><b>Grey Slime</b></td><td>Silver-copper or enchanted weapon, snowballs, lava</td></tr>
+      <tr><td>${dot('#252015')}</td><td><b>Black Slime</b></td><td>Same as grey, plus <b>fire</b></td></tr>
+      <tr><td>${pic('4:0')}</td><td><b>Earth Elemental</b> (walking stone)</td><td><b>Pickaxe or war hammer</b>, explosions</td></tr>
+      <tr><td>${pic('49:0')}</td><td><b>Obsidian Golem</b></td><td>Only an <b>iron or better pickaxe</b>, explosions</td></tr>
+      <tr><td>${pic('1029:0')}</td><td><b>White Ghoul</b></td><td>Silver, silver-copper or enchanted weapon, fire, lava</td></tr>
+      <tr><td>${pic('1029:0')}</td><td><b>Black Ghoul, Shadow Bat</b></td><td>Silver, silver-copper or enchanted weapon, sunlight</td></tr>
+      <tr><td>${pic('332:0')}</td><td><b>Fire Elemental, Blaze</b></td><td>Snowballs, water, enchanted weapon without Fire Aspect</td></tr></table>
+    <div class="note"><b>Best all-round choice:</b> a <a href="#r/2384:0">Silver-Copper Sword</a> hurts grey and black slimes and all three silver-only monsters. Keep a pickaxe next to it for stone monsters.</div>
+    <h3>Slimes</h3>
+    <table><tr><th></th><th>Slime</th><th>Damage (small / medium / big)</th><th>Weak to</th><th>Where</th></tr>
+      <tr><td>${dot('#64a853')}</td><td><b>Slime</b> (green)</td><td>1 / 2 / 4</td><td>any weapon</td><td>not on bare stone</td></tr>
+      <tr><td>${dot('#9f7d49')}</td><td><b>Brown Slime</b></td><td>2 / 4 / 8</td><td>any weapon</td><td>caves</td></tr>
+      <tr><td>${dot('#a63c37')}</td><td><b>Red Slime</b></td><td>3 / 6 / 12, slows you</td><td>any weapon</td><td>caves, Y 40 and below</td></tr>
+      <tr><td>${dot('#7d7d7d')}</td><td><b>Grey Slime</b></td><td>3 / 6 / 12</td><td>silver-copper, enchanted, snowballs, lava</td><td>caves, Y 32 and below</td></tr>
+      <tr><td>${dot('#252015')}</td><td><b>Black Slime</b></td><td>4 / 8 / 16</td><td>same, plus fire</td><td>caves, Y 24 and below</td></tr></table>
+    <p>They have 1, 4 or 16 health depending on size. Medium and big ones split into 2–4 smaller ones. All of them also live in the Underworld.</p>
+    <div class="warn"><b>Grey and black slimes eat your gear.</b> Their acid damages every weapon that hits them and can eat your armor too. Mithril and adamantium are safe. Plain silver does <b>not</b> hurt them, only silver-copper does.</div>
+    <div class="note"><b>Cheap trick:</b> each snowball deals 1 damage and costs no durability. 16 snowballs kill a big slime, 4 a medium one.</div>
+    <h3>Stone monsters and golems</h3>
+    <table><tr><th></th><th>Monster</th><th>Health / damage</th><th>Tool</th></tr>
+      <tr><td>${pic('4:0')}</td><td><b>Earth Elemental, stone</b><br><span class="hint">caves, Y 40 and below; some hill biomes above Y 50</span></td><td>30 / 12<br>Hard: 60 / 14</td><td>any pickaxe, even flint, or any war hammer</td></tr>
+      <tr><td>${pic('49:0')}</td><td><b>Earth Elemental, obsidian</b><br><span class="hint">on obsidian</span></td><td>30 / 12<br>Hard: 70 / 16</td><td>iron or better pickaxe or war hammer</td></tr>
+      <tr><td>${pic('87:0')}</td><td><b>Earth Elemental, netherrack</b><br><span class="hint">Nether</span></td><td>30 / 12<br>Hard: 90 / 16</td><td>copper or better pickaxe or war hammer</td></tr>
+      <tr><td>${pic('82:0')}</td><td><b>Clay Golem</b><br><span class="hint">on clay</span></td><td>30 / 6<br>Hard: 40 / 7</td><td>any weapon</td></tr>
+      <tr><td>${pic('49:0')}</td><td><b>Obsidian Golem</b><br><span class="hint">caves, Y 40 and below</span></td><td>80 / 12</td><td>iron, steel, mithril or adamantium <b>pickaxe</b>; an iron war hammer does nothing</td></tr></table>
+    <div class="warn"><b>Fire makes them worse.</b> An Earth Elemental heated by fire or lava glows and can set you on fire. A Clay Golem hardens and then needs a pickaxe, war hammer or axe.</div>
+    <h3>Undead and shadows</h3>
+    <table><tr><th>Monster</th><th>Special</th><th>What works</th></tr>
+      <tr><td><b>Zombies</b></td><td>dig towards you</td><td>any weapon, plain silver +25 %</td></tr>
+      <tr><td><b>Skeletons</b></td><td>–</td><td><b>club or war hammer deals double damage</b>, silver +25 %. A silver war hammer gets both.</td></tr>
+      <tr><td><b>Variant Skeleton Lord</b> (Underworld)</td><td>200 health, immune to arrows and thrown items</td><td>melee: club or war hammer</td></tr>
+      <tr><td><b>Revenant</b></td><td>30 health (Hard 60)</td><td>any weapon, silver +25 %</td></tr>
+      <tr><td><b>Ghoul</b></td><td>its hit slows you strongly</td><td>any weapon, <b>no</b> silver bonus</td></tr>
+      <tr><td><b>White Ghoul</b></td><td>can drain your XP</td><td>silver, silver-copper, enchanted, fire, lava</td></tr>
+      <tr><td><b>Black Ghoul</b></td><td>drains your food, heals in the dark</td><td>silver, silver-copper, enchanted; sunlight kills it</td></tr>
+      <tr><td><b>Shadow Bat</b></td><td>heals in the dark</td><td>silver, silver-copper, enchanted; sunlight kills it</td></tr></table>
+    <h3>Other special ones</h3>
+    <table><tr><th>Monster</th><th>What to know</th></tr>
+      <tr><td><b>Magma Cube</b></td><td>Only pickaxe, war hammer, snowballs, water or explosions work.</td></tr>
+      <tr><td><b>Fire Elemental, Blaze</b></td><td>A snowball deals 3 damage. Fire Aspect weapons and Flame bows do nothing.</td></tr>
+      <tr><td><b>Phase Spider</b></td><td>Teleports away from your hits a few times before you can hurt it. Keep hitting.</td></tr>
+      <tr><td><b>Invisible Stalker</b></td><td>Hard to see, but any weapon works.</td></tr>
+      <tr><td><b>Explosive Silverfish</b></td><td>Explodes when killed. Snowballs or water prevent the explosion.</td></tr>
+      <tr><td><b>Cave, Wood and Black Widow Spiders</b></td><td>Their bite is poisonous.</td></tr></table>
+    <p class="hint">Immunities, values and spawn heights are read from the game code, not tested in-game. “Enchanted” means the weapon has any enchantment; arrows count if the bow is enchanted.</p>`;
   },
 
   farming: () => {
