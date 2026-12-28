@@ -522,7 +522,7 @@ const GUIDES = [
   {id: 'animals', g: 'food', i: '344:0', t: 'Animals', d: 'Why they turn grey and how to keep them safe', s: ['Every animal needs food, normal water and space, outdoors.', 'Put a wooden fence nearby, or animals can disappear.', 'Fences do not stop zombies. A floating platform does.']},
   {id: 'farming', g: 'food', i: '296:0', t: 'Farming crops', d: 'Growth, blight and trampling', s: ['Full daylight, normal water within 4 blocks, different crops in alternating rows.', 'Remove blighted plants at once.', 'Walking on crops is fine, jumping is not.']},
   {id: 'monsters', g: 'explore', i: '397:2', t: 'Monsters', d: 'Slimes, golems, undead and what hurts them', s: ['Grey and black slimes: hit them with an enchanted or silver-copper weapon, or throw snowballs.', 'Stone monsters (Earth Elementals): only a pickaxe or war hammer works, not a sword.', 'White Ghouls, Black Ghouls and Shadow Bats need silver. Plain silver also deals +25 % to undead.']},
-  {id: 'underworld', g: 'explore', i: K('Element Obsidian'), t: 'Getting to the Underworld', d: 'The deep portal and Element Obsidian', s: ['Build a portal from Element Obsidian, directly on bedrock.', 'A deep portal made of normal obsidian does not light.']},
+  {id: 'underworld', g: 'explore', i: K('Element Obsidian'), t: 'Getting to the Underworld', d: 'The deep portal and Element Obsidian', s: ['Light a normal obsidian frame on bedrock: it teleports you to a Pillager Outpost.', 'Kill the Pillager Leader there for 12 Element Obsidian.', 'Build a portal from Element Obsidian, directly on bedrock.']},
 ];
 const REFS = [['fuel', '263:0', 'All fuels', 'Burn time and heat'], ['heat', K('Obsidian furnace'), 'Furnace recipes', 'Sorted by heat level'], ['core', K('Obsidian Ingot Mould'), 'Furnace Core recipes', 'Casting and melting']];
 const gico = k => `<span class="gico">${icon(k || '1:0')}</span>`;
@@ -801,10 +801,20 @@ const GUIDE_BODY = {
       <li>Dig down until you reach bedrock.</li>
       <li>Build a portal frame from <b>Element Obsidian</b> (like a Nether portal: 4 wide, 5 high, 2×3 opening). The <b>bottom row must be at Y 8 or lower</b> with bedrock right below it.</li>
       <li>Light it with <a href="#r/${fl}">flint and steel</a> (fire or a spark).</li></ol>
-      <div class="warn">A deep portal made of <b>normal obsidian</b> does not light. And an Element Obsidian portal that is <b>not</b> deep does not light in the Overworld either.</div>
+      <div class="warn">A deep frame of <b>normal obsidian</b> does not become a portal, it teleports you to a <b>Pillager Outpost</b> instead (see below). An Element Obsidian portal that is <b>not</b> deep does not light in the Overworld either.</div>
       </div></div>
     <h3>Where to get Element Obsidian</h3>
-      <p>The <b>Pillager Leader</b> drops 12 when killed, and the <b>Double-mouthed Cauldron</b> turns obsidian into Element Obsidian.</p>
+      <p>The <b>Pillager Leader</b> drops 12 when killed. A frame without corners needs only 10. The <b>Double-mouthed Cauldron</b> also turns obsidian into Element Obsidian.</p>
+    <h3>Teleport to the Pillager Outpost</h3>
+      <ol>
+        <li>In the Overworld, build the same frame from <b>normal obsidian</b>, also with the bottom row at Y 8 or lower and bedrock right below it.</li>
+        <li>Light it with flint and steel. No portal appears, but you see “My head is spinning... where am I?...”.</li>
+        <li>About 4 seconds later you are at the nearest <b>Pillager Outpost</b> (the castle).</li>
+        <li>Kill the <b>Pillager Leader</b> and take the 12 Element Obsidian.</li></ol>
+      <div class="warn"><b>Everyone comes along:</b> all living players in the Overworld are teleported, wherever they are. Warn your friends first.</div>
+      <ul>
+        <li><b>Enemies:</b> Pillagers have 40 health, the Leader has <b>220</b>, and about 30 % of hits on the Leader deal only half damage.</li>
+        <li><b>Way back:</b> there is no return portal. Bring at least 10 obsidian and flint and steel. A normal obsidian portal with its bottom row above Y 8 takes you to the world spawn.</li></ul>
     <h3>Once you are there</h3>
       <p><b>Onward portals:</b> a deep Element Obsidian portal (again Y ≤ 8 on bedrock) leads on to the <b>Nether</b>; a normal one leads back to the Overworld.</p>
     <p>Down there you find <b>mithril and adamantium</b> and about 8× more ore per chunk than in the Overworld. <a href="#ores/under">→ Underworld ore heights</a></p>
