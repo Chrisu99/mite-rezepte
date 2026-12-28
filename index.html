@@ -62,6 +62,37 @@
   table.fuel tr:hover td { background:#2c2c36; }
   .rowit { display:flex; align-items:center; gap:8px; cursor:pointer; }
   a { color:var(--acc); }
+  body.wide #right { display:none; }
+  body.wide #left { flex-basis:100%; }
+  .chips { display:flex; gap:6px; flex-wrap:wrap; margin:6px 0 12px; }
+  .chip { background:#2c2c36; border:1px solid #444; color:#ddd; padding:3px 10px; border-radius:14px; cursor:pointer; font-size:13px; }
+  .chip.on { background:var(--acc); color:#111; border-color:var(--acc); font-weight:600; }
+  /* achievements */
+  #achwrap { position:relative; overflow:auto; height:calc(100vh - 190px); min-height:420px; border:3px solid #000; outline:2px solid #555; cursor:grab; background:#111; }
+  #achwrap.drag { cursor:grabbing; }
+  #achbg { position:absolute; left:0; top:0; image-rendering:pixelated; }
+  #achsvg { position:absolute; left:0; top:0; pointer-events:none; }
+  .an { position:absolute; width:52px; height:52px; display:flex; align-items:center; justify-content:center; background:#8b8b8b; border:3px solid; border-color:#dcdcdc #3c3c3c #3c3c3c #dcdcdc; box-shadow:0 0 0 2px #000; cursor:pointer; }
+  .an.sp { background:#b88a1c; border-color:#ffe17a #6b4a00 #6b4a00 #ffe17a; border-radius:10px; }
+  .an:hover, .an.hl { filter:brightness(1.25); box-shadow:0 0 0 2px #000, 0 0 14px 4px #ffd54a; z-index:2; }
+  .an.dim { opacity:.25; }
+  #tip .ay { color:#ffff55; } #tip .ag { color:#55ff55; } #tip .ad { color:#ddd; font-size:13px; } #tip .ac { color:#aaa; font-size:12px; font-style:italic; margin-top:3px; }
+  table.alist td { vertical-align:top; padding:4px 10px; border-bottom:1px solid #333; font-size:13px; }
+  table.alist td:first-child { width:44px; }
+  /* ore map */
+  .oregrid { display:flex; gap:18px; align-items:flex-start; flex-wrap:wrap; }
+  #oremap { background:#15151b; border:3px solid #000; outline:2px solid #555; display:block; }
+  #oremap text { font:12px "Segoe UI",sans-serif; fill:#ddd; }
+  #oremap .ax { fill:#999; font-size:11px; }
+  .violin { transition:opacity .15s; }
+  #oremap.focus .violin { opacity:.18; } #oremap.focus .violin.on { opacity:1; }
+  table.ores td, table.ores th { padding:4px 10px; border-bottom:1px solid #333; text-align:left; font-size:13px; }
+  table.ores th { color:var(--dim); font-weight:500; }
+  table.ores tr:hover td { background:#2c2c36; }
+  .sw { display:inline-block; width:11px; height:11px; border-radius:2px; margin-right:6px; vertical-align:-1px; border:1px solid #000; }
+  .bar { height:8px; background:#444; border-radius:4px; overflow:hidden; width:120px; display:inline-block; vertical-align:middle; }
+  .bar i { display:block; height:100%; }
+
   @media (max-width: 900px) { main { flex-direction:column; } #right { max-width:none; flex:1 1 50%; border-left:0; border-top:1px solid #000; } }
 </style>
 </head>
@@ -76,6 +107,8 @@
   <button class="tb" id="bFuel">Brennstoffe</button>
   <button class="tb" id="bHeat">Öfen &amp; Hitze</button>
   <button class="tb" id="bCore">Furnace Core</button>
+  <button class="tb" id="bOre">Erz-Höhen</button>
+  <button class="tb" id="bAch">Achievements</button>
   <button class="tb" id="bBack" title="Zurück (Backspace)">← Zurück</button>
 </header>
 <main>
@@ -84,6 +117,7 @@
 </main>
 <div id="tip"></div>
 <script src="data.js"></script>
+<script src="data2.js"></script>
 <script>
 const D = window.DATA, I = D.items;
 const T = k => 'tex/' + k + '.png';
@@ -183,7 +217,10 @@ function render() {
   const v = cur;
   if (!v || v.t === 'home') return home();
   if (v.t === 'fuel') return fuel();
+  document.body.classList.toggle('wide', v.t === 'ach' || v.t === 'ores');
   if (v.t === 'core') return coreView();
+  if (v.t === 'ach') return achView();
+  if (v.t === 'ores') { if (v.k) oreGrp = v.k; return oreView(); }
   if (v.t === 'heat') return heat();
   const k = v.k, it = I[k] || {};
   let html = `<h2>${slot([k,1], true)} ${esc(nm(k))}</h2><div class="hint">ID ${esc(k)}${it.burn ? ` · Brennstoff: ${it.burn} Ticks, Hitze ${it.heat}` : ''}${it.temp != null ? ` · Furnace-Core-Temperatur ${it.temp} °C` : ''}${statLine(it) ? ' · ' + statLine(it) : ''}</div>${it.tp ? `<div class="tipbox">${tipLines(it)}</div>` : ''}`;
@@ -263,10 +300,141 @@ function statLine(it) {
   return a.join(' · ');
 }
 
+// ================= Achievements =================
+const D2 = window.DATA2 || {ach: [], ores: []};
+const btex = k => { const it = I[k] || {}; const t = (it.c && it.c[1]) || it.i; return t ? T(t) : ''; };
+const ACH = {}; D2.ach.forEach(a => ACH[a.id] = a);
+let achMode = 'tree';
+function achTip(a) {
+  const par = a.p && ACH[a.p];
+  return `<div class="${a.s ? 'ay' : 'ag'}">${esc(a.n)}</div><div class="ad">${esc(a.d)}</div>${a.c ? `<div class="ac">Bedingung: ${esc(a.c)}</div>` : ''}${par ? `<div class="sub">Benötigt: ${esc(par.n)}</div>` : ''}`;
+}
+function achView() {
+  let h = `<h2>Achievements <span class="hint" style="font-weight:normal">(${D2.ach.length}, wie im Spiel – Maus drüber für Details, ziehen zum Verschieben)</span></h2>
+  <div class="chips"><span class="chip ${achMode==='tree'?'on':''}" data-am="tree">Baum</span><span class="chip ${achMode==='list'?'on':''}" data-am="list">Liste</span>
+  <input id="achq" placeholder="Achievement suchen …" style="margin-left:8px;padding:3px 8px;background:#1b1b22;border:1px solid #444;color:#eee;border-radius:4px"></div>`;
+  if (achMode === 'list') {
+    const order = []; const kids = {}; D2.ach.forEach(a => (kids[a.p || 0] = kids[a.p || 0] || []).push(a));
+    const walk = (p, d) => (kids[p] || []).sort((a, b) => a.y - b.y || a.x - b.x).forEach(a => { order.push([a, d]); walk(a.id, d + 1); });
+    walk(0, 0);
+    h += `<table class="alist">${order.map(([a, d]) => `<tr class="arow" data-q="${esc((a.n + ' ' + a.d + ' ' + a.c).toLowerCase())}"><td>${slot([a.i, 1])}</td><td style="padding-left:${10 + d * 14}px"><b style="color:${a.s ? '#ffd54a' : '#7dff7d'}">${esc(a.n)}</b><div class="hint">${esc(a.d)}</div>${a.c ? `<div class="hint"><i>Bedingung: ${esc(a.c)}</i></div>` : ''}</td></tr>`).join('')}</table>`;
+    left.innerHTML = h; bindAchSearch(); return;
+  }
+  const xs = D2.ach.map(a => a.x), ys = D2.ach.map(a => a.y);
+  const x0 = Math.min(...xs) - 1, y0 = Math.min(...ys) - 1, CS = 30;
+  const W = (Math.max(...xs) - x0 + 2) * CS, H = (Math.max(...ys) - y0 + 2) * CS;
+  const px = a => (a.x - x0) * CS, py = a => (a.y - y0) * CS;
+  let lines = '';
+  D2.ach.forEach(a => { const p = a.p && ACH[a.p]; if (!p) return;
+    const x1 = px(a) + 26, y1 = py(a) + 26, x2 = px(p) + 26, y2 = py(p) + 26;
+    lines += `<path d="M${x1} ${y1} H${x2} V${y2}" stroke="#000" stroke-width="7" fill="none"/><path d="M${x1} ${y1} H${x2} V${y2}" stroke="${a.s ? '#d9a521' : '#7a7a7a'}" stroke-width="3" fill="none"/>`; });
+  h += `<div id="achwrap"><canvas id="achbg" width="${W}" height="${H}"></canvas><svg id="achsvg" width="${W}" height="${H}">${lines}</svg>
+    ${D2.ach.map(a => `<div class="an${a.s ? ' sp' : ''}" data-aid="${a.id}" style="left:${px(a)}px;top:${py(a)}px">${icon(a.i)}</div>`).join('')}</div>`;
+  left.innerHTML = h; bindAchSearch();
+  drawAchBg(document.getElementById('achbg'), W, H, y0);
+  const wrap = document.getElementById('achwrap');
+  const r = ACH[D2.ach[0].id]; wrap.scrollLeft = Math.max(0, px(r) - 80); wrap.scrollTop = Math.max(0, py(r) - wrap.clientHeight / 2);
+  let dr = null;
+  wrap.onmousedown = e => { dr = [e.clientX, e.clientY, wrap.scrollLeft, wrap.scrollTop]; wrap.classList.add('drag'); e.preventDefault(); };
+  window.onmouseup = () => { dr = null; wrap.classList.remove('drag'); };
+  wrap.onmousemove = e => { if (dr) { wrap.scrollLeft = dr[2] - (e.clientX - dr[0]); wrap.scrollTop = dr[3] - (e.clientY - dr[1]); } };
+}
+function bindAchSearch() {
+  const inp = document.getElementById('achq'); if (!inp) return;
+  inp.oninput = () => { const s = inp.value.trim().toLowerCase();
+    document.querySelectorAll('.an').forEach(n => { const a = ACH[n.dataset.aid]; const m = !s || (a.n + ' ' + a.d + ' ' + a.c).toLowerCase().includes(s); n.classList.toggle('dim', !m); n.classList.toggle('hl', !!s && m); });
+    document.querySelectorAll('.arow').forEach(r => r.style.display = !s || r.dataset.q.includes(s) ? '' : 'none'); };
+}
+function drawAchBg(cv, W, H, y0) {
+  // wie im Spiel: Hintergrund aus Blöcken, je tiefer desto härter (Sand → Erde → Stein → Erze → Grundgestein)
+  const ctx = cv.getContext('2d'); ctx.imageSmoothingEnabled = false;
+  const tx = k => btex(k) || null;
+  const layers = ['12:0', '3:0', '1:0', '16:0', '15:0', '73:0', '56:0', '7:0'].map(tx);
+  const imgs = {}; let left_ = 0;
+  const go_ = () => {
+    let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+    for (let y = 0; y < H; y += 32) for (let x = 0; x < W; x += 32) {
+      const depth = y / H; let li = Math.min(7, Math.floor(depth * 8 + rnd() * 1.4));
+      let t = layers[li]; if (li >= 3 && li < 7 && rnd() > 0.35) t = layers[2]; if (li === 7 && rnd() > 0.5) t = layers[2];
+      if (imgs[t]) ctx.drawImage(imgs[t], x, y, 32, 32);
+      ctx.fillStyle = `rgba(0,0,0,${0.62 + depth * 0.22})`; ctx.fillRect(x, y, 32, 32);
+    } };
+  layers.filter(Boolean).forEach(t => { if (imgs[t]) return; left_++; const im = new Image(); im.onload = im.onerror = () => { if (--left_ === 0) go_(); }; im.src = t; imgs[t] = im; });
+}
+
+// ================= Erz-Höhen =================
+let oreGrp = 'agH', oreAbs = false, oreFocus = null;
+const smooth = (a, r) => a.map((_, i) => { let s = 0, n = 0; for (let j = i - r; j <= i + r; j++) if (j >= 0 && j < a.length) { s += a[j]; n++; } return s / n; });
+function oreStats(o) {
+  const ys = o.ys, tot = ys.reduce((a, b) => a + b, 0); let c = 0, p10 = 0, p90 = 0;
+  for (let y = 0; y < ys.length; y++) { c += ys[y]; if (c < tot * .1) p10 = y + 1; if (c < tot * .9) p90 = y + 1; }
+  let best = 0, bs = -1; for (let y = 0; y + 8 <= ys.length; y++) { const s = ys.slice(y, y + 8).reduce((a, b) => a + b, 0); if (s > bs) { bs = s; best = y; } }
+  const lo = ys.findIndex(v => v > 0), hi = ys.length - 1 - [...ys].reverse().findIndex(v => v > 0);
+  return {p10, p90, best, lo, hi};
+}
+function oreView() {
+  const g = D2.ores.find(x => x.id === oreGrp) || D2.ores[0];
+  const top = g.top, under = g.id === 'under';
+  let h = `<h2>Erz-Höhen <span class="hint" style="font-weight:normal">– berechnet aus dem Weltgenerator der Jar (Y = Höhe, F3 im Spiel)</span></h2>
+  <div class="chips">${D2.ores.map(x => `<span class="chip ${x.id === g.id ? 'on' : ''}" data-og="${x.id}" title="${esc(x.biomes.join(', '))}">${esc(x.n)}</span>`).join('')}
+  <span style="width:14px"></span><span class="chip ${!oreAbs ? 'on' : ''}" data-oa="0" title="Jedes Erz auf seine eigene Spitze skaliert – zeigt die Form">Form</span><span class="chip ${oreAbs ? 'on' : ''}" data-oa="1" title="Alle Erze auf dieselbe Skala – zeigt, wovon es mehr gibt">Menge</span></div>
+  <div class="hint" style="margin-bottom:8px">Biome: ${esc(g.biomes.join(', '))}${under ? ' · Erze werden nur in Stein platziert – oberhalb des Gesteins fallen sie weg.' : ''}</div>`;
+  const os = g.ores, n = os.length, colW = 64, padL = 46, padT = 64, rowH = under ? 1.6 : 3.2, plotH = top * rowH, W = padL + n * colW + 16, H = padT + plotH + 22;
+  const gmax = Math.max(...os.map(o => Math.max(...smooth(o.ys, 2))));
+  let s = `<svg id="oremap" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">
+  <defs><pattern id="stonep" width="32" height="32" patternUnits="userSpaceOnUse"><image href="${btex('1:0')}" width="32" height="32" style="image-rendering:pixelated"/></pattern>
+  <pattern id="bedp" width="32" height="32" patternUnits="userSpaceOnUse"><image href="${btex('7:0')}" width="32" height="32" style="image-rendering:pixelated"/></pattern>
+  <linearGradient id="shade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity=".55"/><stop offset="1" stop-color="#000" stop-opacity=".82"/></linearGradient></defs>
+  <rect x="${padL}" y="${padT}" width="${n * colW}" height="${plotH}" fill="url(#stonep)"/>
+  <rect x="${padL}" y="${padT + plotH - 5 * rowH}" width="${n * colW}" height="${5 * rowH}" fill="url(#bedp)"/>
+  <rect x="${padL}" y="${padT}" width="${n * colW}" height="${plotH}" fill="url(#shade)"/>`;
+  const Y = y => padT + plotH - (y + 1) * rowH;
+  for (let y = 0; y <= top; y += (under ? 32 : 16)) s += `<line x1="${padL - 4}" x2="${padL + n * colW}" y1="${Y(y) + rowH}" y2="${Y(y) + rowH}" stroke="#ffffff" stroke-opacity=".08"/><text class="ax" x="${padL - 8}" y="${Y(y) + rowH + 4}" text-anchor="end">${y}</text>`;
+  if (!under) s += `<line x1="${padL}" x2="${padL + n * colW}" y1="${Y(63)}" y2="${Y(63)}" stroke="#3f76e4" stroke-width="2" stroke-dasharray="6 4"/><text x="${padL + n * colW - 4}" y="${Y(63) - 4}" text-anchor="end" style="fill:#6f9bff;font-size:11px">Meeresspiegel Y 63</text>`;
+  os.forEach((o, i) => {
+    const cx = padL + i * colW + colW / 2, sm = smooth(o.ys, under ? 3 : 2), mx = oreAbs ? gmax : Math.max(...sm), half = colW / 2 - 4;
+    let r = '', l = '';
+    sm.forEach((v, y) => { const w = Math.max(v > 0 ? 0.6 : 0, v / mx * half); r += `${cx + w},${Y(y) + rowH / 2} `; l = `${cx - w},${Y(y) + rowH / 2} ` + l; });
+    const st = oreStats(o);
+    s += `<g class="violin" data-o="${i}"><defs><linearGradient id="vg${i}" x1="0" x2="1"><stop offset="0" stop-color="${o.col}" stop-opacity=".55"/><stop offset=".5" stop-color="${o.col}"/><stop offset="1" stop-color="${o.col}" stop-opacity=".55"/></linearGradient></defs>
+      <polygon points="${r}${l}" fill="url(#vg${i})" stroke="#000" stroke-width="1.2" stroke-opacity=".7"/>
+      <rect x="${cx - half}" y="${Y(st.best + 7)}" width="${half * 2}" height="${8 * rowH}" fill="none" stroke="#fff" stroke-width="1.5" stroke-dasharray="3 2" opacity=".8"/>
+      <foreignObject x="${cx - 18}" y="6" width="36" height="36"><div xmlns="http://www.w3.org/1999/xhtml" data-k="${o.k}" style="width:36px;height:36px;display:flex;align-items:center;justify-content:center">${icon(o.k)}</div></foreignObject>
+      <text x="${cx}" y="${padT - 8}" text-anchor="middle" style="font-size:11px">${esc(o.n)}</text></g>`;
+  });
+  s += `<line id="oreline" x1="${padL}" x2="${padL + n * colW}" y1="-10" y2="-10" stroke="#fff" stroke-opacity=".7"/><rect id="orehit" x="${padL}" y="${padT}" width="${n * colW}" height="${plotH}" fill="transparent"/></svg>`;
+  const rows = os.map((o, i) => { const st = oreStats(o); return `<tr data-o="${i}"><td><span class="sw" style="background:${o.col}"></span>${esc(o.n)}</td><td><b>Y ${st.best}–${st.best + 7}</b></td><td>Y ${st.p10}–${st.p90}</td><td>Y ${st.lo}–${st.hi}</td><td><span class="bar"><i style="width:${Math.min(100, o.tot / Math.max(...os.map(x => x.tot)) * 100)}%;background:${o.col}"></i></span> ${o.tot}</td><td>${o.veins} × ~${o.vein}</td></tr>`; }).join('');
+  h += `<div class="oregrid"><div>${s}</div><div style="flex:1;min-width:380px">
+    <table class="ores"><tr><th>Erz</th><th title="8 Ebenen mit den meisten Erzen (gestrichelter Rahmen)">Beste Höhe</th><th title="80 % der Erze liegen in diesem Bereich">80 % liegen bei</th><th>kommt vor</th><th title="Erzblöcke pro Chunk (16×16) im Schnitt">Blöcke/Chunk</th><th title="Adern pro Chunk × Blöcke pro Ader">Adern</th></tr>${rows}</table>
+    <p class="hint" style="margin-top:12px">So liest du die Grafik: Je breiter die Form, desto mehr Erz gibt es auf dieser Höhe. Der gestrichelte Rahmen zeigt die beste Höhe. Mit der Maus über die Grafik siehst du, was auf welcher Höhe liegt.<br>
+    Die Werte kommen direkt aus dem Weltgenerator (Höhenfunktion pro Erz, 40 000 Stichproben, Mengen aus dem Biom-Decorator). Höhlen, Schluchten und Wasser fressen in echt einen Teil davon weg.</p></div></div>`;
+  left.innerHTML = h;
+  const svg = document.getElementById('oremap'), hit = document.getElementById('orehit'), line = document.getElementById('oreline');
+  hit.addEventListener('mousemove', e => {
+    const b = svg.getBoundingClientRect(), y = Math.max(0, Math.min(top - 1, Math.floor((padT + plotH - (e.clientY - b.top)) / rowH)));
+    line.setAttribute('y1', Y(y) + rowH / 2); line.setAttribute('y2', Y(y) + rowH / 2);
+    const col = Math.floor((e.clientX - b.left - padL) / colW);
+    const list = os.map((o, i) => [o, smooth(o.ys, 2)[y], i]).filter(x => x[1] > 0.0005).sort((a, c) => c[1] - a[1]);
+    tip.innerHTML = `<b>Y ${y}</b>${list.map(([o, v, i]) => `<div style="${i === col ? 'font-weight:700' : ''}"><span class="sw" style="background:${o.col}"></span>${esc(o.n)}: ${(v * 16).toFixed(2)} <span class="sub">pro Chunk (16 Ebenen)</span></div>`).join('') || '<div class="sub">hier kein Erz</div>'}`;
+    tip.style.display = 'block'; const x = Math.min(e.clientX + 16, innerWidth - tip.offsetWidth - 6), yy = Math.min(e.clientY + 12, innerHeight - tip.offsetHeight - 6); tip.style.left = x + 'px'; tip.style.top = yy + 'px';
+    svg.classList.toggle('focus', col >= 0 && col < n); svg.querySelectorAll('.violin').forEach(v => v.classList.toggle('on', +v.dataset.o === col));
+  });
+  hit.addEventListener('mouseleave', () => { tip.style.display = 'none'; line.setAttribute('y1', -10); line.setAttribute('y2', -10); svg.classList.remove('focus'); });
+  document.querySelectorAll('table.ores tr[data-o]').forEach(tr => { tr.onmouseenter = () => { svg.classList.add('focus'); svg.querySelectorAll('.violin').forEach(v => v.classList.toggle('on', v.dataset.o === tr.dataset.o)); }; tr.onmouseleave = () => svg.classList.remove('focus'); });
+}
+document.addEventListener('click', e => {
+  const og = e.target.closest('[data-og]'); if (og) { oreGrp = og.dataset.og; go({t: 'ores', k: oreGrp}, false); return; }
+  const oa = e.target.closest('[data-oa]'); if (oa) { oreAbs = oa.dataset.oa === '1'; render(); return; }
+  const am = e.target.closest('[data-am]'); if (am) { achMode = am.dataset.am; render(); return; }
+});
+
 // ---- events
 const tip = document.getElementById('tip');
 let hoverK = null;
 document.addEventListener('mouseover', e => {
+  if (e.target.closest('#orehit')) return;
+  const an = e.target.closest('[data-aid]');
+  if (an) { hoverK = ACH[an.dataset.aid].i; tip.innerHTML = achTip(ACH[an.dataset.aid]); tip.style.display = 'block'; return; }
   const el = e.target.closest('[data-k]'); hoverK = el ? el.dataset.k : null;
   if (!el) { tip.style.display = 'none'; return; }
   const it = I[hoverK] || {};
@@ -299,11 +467,13 @@ document.getElementById('bBack').onclick = back;
 document.getElementById('bFuel').onclick = () => go({t: 'fuel'});
 document.getElementById('bHeat').onclick = () => go({t: 'heat'});
 document.getElementById('bCore').onclick = () => go({t: 'core'});
+document.getElementById('bOre').onclick = () => go({t: 'ores', k: oreGrp});
+document.getElementById('bAch').onclick = () => go({t: 'ach'});
 
 function fromHash() {
   const m = location.hash.match(/^#(\w+)(?:\/(.+))?/);
   let v = m ? {t: m[1], k: m[2] && decodeURIComponent(m[2])} : {t: 'home'};
-  if (v.k && !I[v.k]) v = {t: 'home'};
+  if (v.k && (v.t === 'r' || v.t === 'u') && !I[v.k]) v = {t: 'home'};
   return v;
 }
 window.addEventListener('hashchange', () => {
