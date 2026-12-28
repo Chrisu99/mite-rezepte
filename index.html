@@ -750,12 +750,35 @@ const GUIDE_BODY = {
     <table><tr><th></th><th>Monster</th><th>Special</th><th>What works</th></tr>
       <tr><td>${mob('zombie', 'Zombies')}</td><td><b>Zombies</b></td><td>dig towards you</td><td>any weapon, plain silver +25 %</td></tr>
       <tr><td>${mob('skeleton', 'Skeletons')}</td><td><b>Skeletons</b></td><td>–</td><td><b>club or war hammer deals double damage</b>, silver +25 %. A silver war hammer gets both.</td></tr>
+      <tr><td>${mob('longdead', 'Longdead')}</td><td><b>Longdead</b><br><span class="hint">Underworld</span></td><td>12 health (Hard 25), Guardian 24 (Hard 35); ancient metal armor and weapons</td><td>club or war hammer</td></tr>
+      <tr><td>${mob('bonelord', 'Bone Lord')}</td><td><b>Bone Lord</b><br><span class="hint">Y 32 and below, everywhere on blood moon nights</span></td><td>20 health, red eyes and rusted armor like the Revenant, calls other skeletons to help</td><td>club or war hammer</td></tr>
       <tr><td>${mob('lord', 'Variant Skeleton Lord')}</td><td><b>Variant Skeleton Lord</b> (Underworld)</td><td>200 health, immune to arrows and thrown items</td><td>melee: club or war hammer</td></tr>
-      <tr><td>${mob('revenant', 'Revenant')}</td><td><b>Revenant</b></td><td>30 health (Hard 60)</td><td>any weapon, silver +25 %</td></tr>
+      <tr><td>${mob('revenant', 'Revenant')}</td><td><b>Revenant</b><br><span class="hint">red eyes, rusted iron armor; Y 44 and below (Hard: 50), everywhere on blood moon nights</span></td><td>30 health (Hard 60, Hard Underworld 70). Rusted sword at first, <b>battle axe</b> from day 10, war hammer from day 20</td><td>any weapon, silver +25 %</td></tr>
+      <tr><td>${mob('mutant', 'Mutant Zombie')}</td><td><b>Mutant Zombie</b><br><span class="hint">on the surface during a blood moon</span></td><td>50 to 100 health and 9 to 20 damage, stronger with every blood moon stage</td><td>any weapon, silver +25 %</td></tr>
+      <tr><td>${mob('caller', 'Zombie Caller')}</td><td><b>Zombie Caller</b><br><span class="hint">Underworld (not on Easy); Overworld Y 50 and below</span></td><td>150 health (Hard 180). The first hit starts it: <b>4 zombies at once, 3 mutant zombies after 10 seconds, explosion after 20 seconds</b></td><td>kill it within 10 seconds or run; silver +25 %</td></tr>
       <tr><td>${mob('ghoul', 'Ghoul')}</td><td><b>Ghoul</b></td><td>its hit slows you strongly</td><td>any weapon, <b>no</b> silver bonus</td></tr>
       <tr><td>${mob('wight', 'White Ghoul')}</td><td><b>White Ghoul</b></td><td>can drain your XP</td><td>silver, silver-copper, enchanted, fire, lava</td></tr>
       <tr><td>${mob('shadow', 'Black Ghoul')}</td><td><b>Black Ghoul</b></td><td>drains your food, heals in the dark</td><td>silver, silver-copper, enchanted; sunlight kills it</td></tr>
       <tr><td>${mob('nightwing', 'Shadow Bat')}</td><td><b>Shadow Bat</b></td><td>heals in the dark</td><td>silver, silver-copper, enchanted; sunlight kills it</td></tr></table>
+    <h3>Creepers</h3>
+    <table><tr><th></th><th>Creeper</th><th>Health</th><th>What to know</th></tr>
+      <tr><td>${mob('creeper', 'Creeper')}</td><td><b>Creeper</b></td><td>20<br>Hard: 25 below Y 50, 30 in the Underworld</td><td>any weapon</td></tr>
+      <tr><td>${mob('infernal', 'Infernal Creeper')}</td><td><b>Infernal Creeper</b><br><span class="hint">red; replaces normal creepers below Y 40, more often the deeper you are; also on the surface during a blood moon</span></td><td>20<br>Hard: 40 below Y 50 and in the Underworld</td><td><b>Twice the explosion radius</b> and it sets fire. Fire and lava do nothing, and it blocks 2 damage of every hit.</td></tr>
+      <tr><td>${mob('split', 'Splitting Creeper')}${mob('child', 'Baby Creeper')}</td><td><b>Splitting Creeper, Baby Creeper</b></td><td>20 / 10</td><td>The Splitting Creeper releases up to 4 Baby Creepers when it dies.</td></tr>
+      <tr><td>${mob('confused', 'Confused Creeper')}</td><td><b>Confused Creeper</b><br><span class="hint">Underworld</span></td><td>10</td><td>Its explosion teleports you a few blocks and shuffles your inventory.</td></tr>
+      <tr><td>${mob('frozen', 'Frozen Creeper')}</td><td><b>Frozen Creeper</b></td><td>10</td><td>Its explosion covers the area in ice that does not melt.</td></tr>
+      <tr><td>${mob('csnow', 'Snow Creeper')}</td><td><b>Snow Creeper</b><br><span class="hint">snowy biomes</span></td><td>10</td><td>Its explosion locks players within 7 blocks in ice.</td></tr>
+      <tr><td>${mob('endlight', 'Ender Lightning Creeper')}</td><td><b>Ender Lightning Creeper</b><br><span class="hint">thunderstorms</span></td><td>10</td><td>Teleports away when hit. Drops an ender pearl.</td></tr></table>
+    <div class="warn"><b>Hard difficulty: the Infernal Creeper survives its own explosion</b> below Y 50 and in the Underworld. It can explode again and again, so keep away until you can kill it, best with a bow.</div>
+    <h3>Witches</h3>
+    <table><tr><th></th><th>Monster</th><th>Health</th><th>What to know</th></tr>
+      <tr><td>${mob('witch', 'Witch')}</td><td><b>Witch</b><br><span class="hint">swamps at night, witch huts</span></td><td>26</td><td>Throws potions (slowness, poison, weakness), drinks healing potions, and can call wolves when you attack it.</td></tr></table>
+    <div class="warn"><b>Witches can curse you.</b> It takes effect about 5 minutes after the witch spots you and is lifted when that witch dies, so <b>kill it quickly</b>. In the Underworld they cannot curse.</div>
+    <p>Possible curses: gear wears out faster, no holding your breath, no running, no eating meat, no eating plants, no drinking, hostile endermen, clumsiness, entanglement, no wearing armor, no opening chests, no sleeping, or fear of spiders, wolves, creepers or undead.</p>
+    <h3>Pillagers</h3>
+    <table><tr><th></th><th>Monster</th><th>Health</th><th>What to know</th></tr>
+      <tr><td>${mob('pillager', 'Pillager')}</td><td><b>Pillager</b><br><span class="hint">Pillager Outpost</span></td><td>40, Leader 220</td><td>Carries a crossbow. The Leader drops 12 Element Obsidian. <a href="#guide/underworld">→ How to get there</a></td></tr>
+      <tr><td>${mob('vindicator', 'Vindicator')}</td><td><b>Vindicator</b><br><span class="hint">Pillager Outpost</span></td><td>80</td><td>Attacks with an iron axe.</td></tr></table>
     <h3>Other special ones</h3>
     <table><tr><th></th><th>Monster</th><th>What to know</th></tr>
       <tr><td>${mob('magma', 'Magma Cube')}</td><td><b>Magma Cube</b></td><td>Only pickaxe, war hammer, snowballs, water or explosions work.</td></tr>
@@ -763,7 +786,14 @@ const GUIDE_BODY = {
       <tr><td>${mob('phase', 'Phase Spider')}</td><td><b>Phase Spider</b></td><td>Teleports away from your hits a few times before you can hurt it. Keep hitting.</td></tr>
       <tr><td></td><td><b>Invisible Stalker</b></td><td>Hard to see, but any weapon works.</td></tr>
       <tr><td>${mob('netherspawn', 'Explosive Silverfish')}</td><td><b>Explosive Silverfish</b></td><td>Explodes when killed. Snowballs or water prevent the explosion.</td></tr>
-      <tr><td>${mob('cave', 'Cave Spider')}</td><td><b>Cave, Wood and Black Widow Spiders</b></td><td>Their bite is poisonous.</td></tr></table>
+      <tr><td>${mob('spider', 'Spider')}</td><td><b>Spider</b></td><td>Any weapon.</td></tr>
+      <tr><td>${mob('cave', 'Cave Spider')}${mob('wood', 'Wood Spider')}${mob('widow', 'Black Widow Spider')}</td><td><b>Cave Spider, Wood Spider, Black Widow Spider</b></td><td>Their bite is poisonous. Wood Spiders live in and under trees.</td></tr>
+      <tr><td>${mob('demon', 'Demon Spider')}</td><td><b>Demon Spider</b><br><span class="hint">Y 32 and below</span></td><td>14 health, 28 in the Underworld. Its bite poisons you and slows you strongly.</td></tr>
+      <tr><td>${mob('hellhound', 'Hellhound')}</td><td><b>Hellhound</b><br><span class="hint">Y 32 and below</span></td><td>20 health (Hard 60). Can set you on fire. Fire and lava do nothing.</td></tr>
+      <tr><td>${mob('bomber', 'Bomber Man')}</td><td><b>Bomber Man</b><br><span class="hint">Y 30 to 70</span></td><td>20 health. Throws TNT and shoots arrows, so do not fight it from a distance.</td></tr>
+      <tr><td>${mob('enderman', 'Enderman')}</td><td><b>Enderman</b></td><td>40 health, 10 damage.</td></tr>
+      <tr><td>${mob('ghast', 'Ghast')}</td><td><b>Ghast</b><br><span class="hint">Nether</span></td><td>10 health (Hard 40).</td></tr>
+      <tr><td>${mob('redblaze', 'Red Blaze')}</td><td><b>Red Blaze</b></td><td>40 health (Hard 100), stronger than a normal Blaze.</td></tr></table>
     <p class="hint">Immunities, values and spawn heights are read from the game code, not tested in-game. “Enchanted” means the weapon has any enchantment; arrows count if the bow is enchanted.</p>`;
   },
 
