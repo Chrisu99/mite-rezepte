@@ -468,6 +468,8 @@ const GUIDES = [
   {id: 'alloy', t: 'Alloying (Bronze, Steel …)', d: 'Upgrading tools in the Smelting Furnace'},
   {id: 'tools', t: 'Tool wear & quality', d: 'Why your pickaxe breaks so fast'},
   {id: 'gravel', t: 'Metal from gravel', d: 'Nuggets without mining ore'},
+  {id: 'animals', t: 'Animals', d: 'Why they turn grey and how to keep them safe'},
+  {id: 'farming', t: 'Farming crops', d: 'Growth, blight and trampling'},
   {id: 'underworld', t: 'Getting to the Underworld', d: 'The deep portal and Element Obsidian'},
 ];
 let coreSel = 'stone';
@@ -485,6 +487,7 @@ const GUIDE_BODY = {
       <li><b>Metal tools, weapons and armor are cast in the Furnace Core</b>, not crafted at the workbench. → <a href="#guide/core">Furnace Core</a></li>
       <li><b>Furnaces have heat levels.</b> Copper and iron ore need heat 2 (cobblestone furnace), mithril needs 3, adamantium 4. → <a href="#guide/furnaces">Furnaces</a></li>
       <li><b>Gravel drops metal nuggets.</b> A safe way to your first metal. → <a href="#guide/gravel">Metal from gravel</a></li>
+      <li><b>Animals need food, water and space</b>, or they turn grey and stop producing. → <a href="#guide/animals">Animals</a> and <a href="#guide/farming">Farming</a></li>
       <li><b>Mithril and adamantium only exist in the Underworld.</b> → <a href="#guide/underworld">Underworld</a> and <a href="#ores/under">ore heights</a></li>
     </ul>
     <h3>Useful pages</h3>
@@ -570,6 +573,84 @@ const GUIDE_BODY = {
       <li>Make your own: the flint pickaxe turns stone and cobblestone into gravel. Place it and dig it again for another chance.</li>
       <li>Melt <b>9 nuggets</b> with an Obsidian Ingot Mould in the <a href="#guide/core">Furnace Core</a> into one ingot.</li></ol>
     <div class="legend">${['956:0', '957:0', '371:0'].map(k => I[k] ? lgItem(k, esc(nm(k))) : '').join('')}</div>`;
+  },
+
+  animals: () => {
+    const G = {k: '2:0'}, F = {k: '85:0'}, W = {k: '9:0'}, L = {k: '50:0'}, T = {k: '31:1'};
+    return `<h3>Keeping animals healthy</h3>
+    <p>Cows, sheep, chickens, pigs, turkeys and ducks have three hidden values: <b>food, water and freedom</b>. If <b>any one drops below 25 %</b> the animal is sick and <b>turns grey</b>. Without care that takes only about 10–15 minutes.</p>
+    <div class="warn"><b>While grey:</b> no new milk, eggs or feathers, no breeding, and a cow drops only leather, no meat. Below 5 % food or water it can't heal. Babies start with the lower values of their parents.</div>
+    <table><tr><th>Need</th><th>What counts</th></tr>
+      <tr><td><b>Food</b></td><td><b>Cows:</b> tall grass or yellow flowers next to them. They slowly eat it up, so replant.<br><b>All others:</b> a grass block next to them is enough and is not used up.<br>Feeding by hand gives +50 %: wheat (cows, sheep), seeds (chickens, ducks, turkeys), carrots (pigs).</td></tr>
+      <tr><td><b>Water</b></td><td>Normal water, snow or a filled cauldron next to them, with no solid block on top.</td></tr>
+      <tr><td><b>Freedom</b></td><td>Outdoors, with at most <b>1 other</b> animal or mob within <b>2 blocks</b>. A closed barn counts as locked in.</td></tr></table>
+    <div class="legend">${['31:1', '37:0', '2:0', '9:0', '118:0'].map(k => lgItem(k, esc(nm(k)))).join('')}</div>
+    <div class="note"><b>Short crowding is fine.</b> The game checks about every 5 seconds: a missing need costs 0.5 %, a fulfilled one gives back 10 %. Animals only get sick if something is missing all the time.</div>
+    <h3>Which animals can be bred?</h3>
+    <table><tr><th>Animal</th><th>Breeding</th><th>Gives</th><th>Found in</th></tr>
+      <tr><td><b>Chicken</b></td><td>✅ seeds</td><td>eggs, feathers, meat</td><td>most grassy biomes</td></tr>
+      <tr><td><b>Duck</b></td><td>✅ seeds</td><td>eggs, feathers, 1 duck meat</td><td>swamp only</td></tr>
+      <tr><td><b>Turkey</b></td><td>✅ seeds or pumpkin seeds, needs <b>male + female</b></td><td>feathers, 1 turkey meat, <b>no eggs</b></td><td>most grassy biomes</td></tr>
+      <tr><td><b>Cow</b></td><td>✅ wheat</td><td>milk, leather, meat</td><td>most grassy biomes</td></tr>
+      <tr><td><b>Sheep</b></td><td>✅ wheat</td><td>wool, meat</td><td>most grassy biomes</td></tr>
+      <tr><td><b>Pig</b></td><td>✅ carrots, wild fruit, brown mushrooms</td><td>meat</td><td>most grassy biomes</td></tr>
+      <tr><td><b>Deer</b></td><td>❌ accepts no food</td><td>1–3 venison, 1–2 leather, 1–2 bones</td><td>forest, extreme hills</td></tr>
+      <tr><td><b>Green duck</b></td><td>❌ accepts no food</td><td>duck meat or duck head</td><td>most grassy biomes</td></tr></table>
+    <p>A thrown egg hatches only 1 time in 8, and duck eggs hatch into <b>chickens</b>. To get more ducks, feed two ducks.</p>
+    <div class="warn"><b>Animals can disappear.</b> If no player is within 32 blocks for a few minutes, animals may despawn. A normal <b>wooden fence</b> within 16 blocks at about the same height prevents that, so always place at least one, even inside a stone wall.</div>
+    <h3>Normal water or clean water?</h3>
+    <table><tr><th>Source</th><th>Works?</th></tr>
+      <tr><td>Normal water block, still or flowing</td><td>✅</td></tr>
+      <tr><td>Clean water block</td><td>❌ animals ignore it</td></tr>
+      <tr><td>Bucket of normal water, by hand</td><td>✅ +100 %</td></tr>
+      <tr><td>Bowl of normal or clean water, by hand</td><td>✅ +25 %</td></tr>
+      <tr><td>Bucket of clean water, by hand</td><td>❌</td></tr></table>
+    <p>Giving water by hand only works once the animal is below 50 % water.</p>
+    <h3>Who attacks them</h3>
+    <table><tr><th>Mob</th><th>Targets</th></tr>
+      <tr><td>Zombies, ghouls, hellhounds</td><td>all animals</td></tr>
+      <tr><td>Wolves</td><td>cows, sheep, pigs, chickens, ducks, turkeys</td></tr>
+      <tr><td>Spiders</td><td>chickens, ducks</td></tr>
+      <tr><td>Ocelots</td><td>chickens, ducks, turkeys</td></tr></table>
+    <div class="warn"><b>A wooden fence does not stop zombies.</b> On Hard they dig towards their target. Bare-handed they break wood and dirt but in most biomes not stone; with something in their hand, or as a special zombie variant, they break stone too.</div>
+    <h3>Safest pen: a floating platform</h3>
+    <div class="row"><div>${layerGrid([
+      [F, F, F, F, F, F, F, F], [F, L, G, T, G, G, L, F], [F, G, G, G, T, G, G, F], [F, T, W, G, G, W, G, F],
+      [F, G, G, T, G, G, T, F], [F, G, T, G, G, G, G, F], [F, L, G, G, T, G, L, F], [F, F, F, F, F, F, F, F]], 'Example from above – tall grass only needed for cows')}</div>
+    <div style="flex:1;min-width:300px"><ol>
+      <li>Build it <b>16 blocks above the ground</b>: zombies only dig for targets within 15 blocks.</li>
+      <li>Floor of dirt with grass, <b>fence</b> around the edge, <b>no roof</b>.</li>
+      <li>Sink 2–3 spots of normal water into the floor, with a block underneath.</li>
+      <li><b>Light it up well</b>, otherwise monsters can spawn between the animals.</li>
+      <li>Bring chickens up as eggs (about 8 eggs per chick). Lure cows and sheep with wheat and pigs with carrots up a temporary dirt staircase. Grass also spreads up along it.</li>
+      <li><b>Remove the staircase.</b> For yourself use a ladder with the lowest 2–3 blocks missing.</li></ol>
+      <p>Rule of thumb: about 4×4 blocks per animal, so 12×12 for 8–9 animals. Chickens are the easiest start.</p></div></div>
+    <p>On the ground, use a cobblestone wall 2 high with an outward overhang against spiders, light the area, and put a wooden fence post inside so the animals don't despawn.</p>
+    <p class="hint">Needs, targets and digging are read from the game code. Pen designs are recommendations and not tested in-game.</p>`;
+  },
+
+  farming: () => {
+    const W = {k: '9:0'}, A = {k: '296:0'}, C = {k: '391:0'}, P = {k: '392:0'}, O = {k: '1187:0'};
+    const row = [A, C, A, C, W, P, O, P, O];
+    return `<h3>Growing crops</h3>
+    <div class="row"><div>${layerGrid([row, row, row, row, row], 'Best layout from above: long rows, kinds alternating')}</div>
+    <div style="flex:1;min-width:300px"><ul>
+      <li><b>Light:</b> full daylight (level 15). Torches are not enough.</li>
+      <li><b>Water:</b> normal water within 4 blocks. <b>Clean water does not irrigate.</b> Crops on dry soil die.</li>
+      <li><b>Rows:</b> plant long rows with a different crop next to them. A field of one single kind grows at half speed, and so do lone plants.</li>
+      <li><b>Manure</b> on the farmland: 1.5× growth, used up after a while.</li>
+      <li><b>Biome:</b> plains are ideal. Cold and desert biomes slow growth; swamp and jungle bring more blight.</li></ul></div></div>
+    <h3>Blight</h3>
+    <ul>
+      <li>Blighted plants stop growing, infect neighbours and finally die. <b>Remove them at once</b> or cure them with bone meal.</li>
+      <li>Potatoes catch it twice as often as other crops.</li>
+      <li>A <b>blood moon</b> infects outdoor fields on a large scale. A <a href="#r/31752:0">Holy Torch</a> protects about 10 blocks around it.</li></ul>
+    <div class="note"><b>Yellow moon:</b> crops grow 3× as fast and give 1 extra item. Harvest then.</div>
+    <div class="legend">${['31752:0', '351:15'].map(k => lgItem(k, esc(nm(k)))).join('')}</div>
+    <h3>Trampling</h3>
+    <p><b>Walking over crops is harmless, jumping and falling is not.</b> That goes for you and for every mob, zombies included. A jump destroys the plant about 3 out of 4 times. Dry soil also turns back into dirt; wet or fertilized soil stays farmland.</p>
+    <p>So fence the field, avoid steps inside it and never jump on it.</p>
+    <p class="hint">Read from the game code, not tested in-game.</p>`;
   },
 
   underworld: () => {
