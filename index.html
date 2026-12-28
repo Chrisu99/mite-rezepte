@@ -5,23 +5,24 @@
 <title>MiTE: Breaking Everything – Wiki</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <style>
-  :root { --bg:#1b1b22; --panel:#2a2a33; --slot:#8b8b8b; --slotd:#373737; --slotl:#fff; --txt:#e8e8e8; --dim:#9a9aa8; --acc:#7fd1ff; }
+  :root { --bg:#16171d; --panel:#1f2129; --panel2:#272a34; --line:#323643; --slot:#8b8b8b; --slotd:#373737; --slotl:#fff; --txt:#e6e7ec; --dim:#a0a4b3; --acc:#7fd1ff; --r:10px; }
   * { box-sizing:border-box; }
-  html,body { margin:0; height:100%; background:var(--bg); color:var(--txt); font:14px/1.4 "Segoe UI",system-ui,sans-serif; }
+  html,body { margin:0; height:100%; background:var(--bg); color:var(--txt); font:14px/1.45 "Segoe UI",system-ui,sans-serif; }
   body { display:flex; flex-direction:column; }
-  header { display:flex; gap:12px; align-items:center; padding:10px 14px; background:#14141a; border-bottom:1px solid #000; flex-wrap:wrap; }
-  header h1 { font-size:16px; margin:0 8px 0 0; font-weight:600; white-space:nowrap; }
-  header h1 small { color:var(--dim); font-weight:400; }
-  #q { flex:1; min-width:200px; max-width:420px; padding:7px 10px; background:#000; color:#fff; border:2px solid #555; font-size:14px; outline:none; }
-  #q:focus { border-color:#a0a0a0; }
-  button.tb { background:#3a3a46; color:var(--txt); border:1px solid #555; padding:6px 10px; cursor:pointer; font-size:13px; }
-  button.tb:hover { background:#4a4a58; }
-  button.tb.on { background:#2d5d7a; border-color:var(--acc); }
-  label.chk { color:var(--dim); font-size:13px; user-select:none; cursor:pointer; }
+  :focus-visible { outline:2px solid var(--acc); outline-offset:2px; }
+  header { display:flex; gap:10px 16px; align-items:center; padding:10px 18px; background:#101116; border-bottom:1px solid var(--line); flex-wrap:wrap; }
+  header h1 { font-size:16px; margin:0; font-weight:650; white-space:nowrap; }
+  header h1 a { color:inherit; text-decoration:none; }
+  #q { flex:1; min-width:170px; max-width:340px; margin-left:auto; padding:8px 12px; background:var(--panel); color:#fff; border:1px solid var(--line); border-radius:8px; font:inherit; outline:none; }
+  #q:focus { border-color:var(--acc); }
+  button.tb { background:var(--panel2); color:var(--txt); border:1px solid var(--line); border-radius:8px; padding:7px 12px; cursor:pointer; font:inherit; font-size:13px; }
+  button.tb:hover { background:#333744; }
+  button.tb.on { background:#24485e; border-color:var(--acc); }
+  label.chk { color:var(--dim); user-select:none; cursor:pointer; white-space:nowrap; }
   main { flex:1; display:flex; min-height:0; }
-  #left { flex:1 1 55%; overflow:auto; padding:14px 18px; min-width:0; }
-  #right { flex:0 0 45%; max-width:720px; display:flex; flex-direction:column; border-left:1px solid #000; background:#202028; min-height:0; }
-  #gridinfo { padding:6px 10px; color:var(--dim); font-size:12px; border-bottom:1px solid #111; }
+  #left { flex:1 1 55%; overflow:auto; padding:22px 24px; min-width:0; }
+  #right { flex:0 0 45%; max-width:720px; display:flex; flex-direction:column; border-left:1px solid var(--line); background:var(--panel); min-height:0; }
+  #gridbar { display:flex; justify-content:space-between; gap:12px; padding:8px 12px; color:var(--dim); font-size:12px; border-bottom:1px solid var(--line); }
   #grid { flex:1; overflow:auto; padding:8px; display:flex; flex-wrap:wrap; align-content:flex-start; gap:2px; }
   .slot { width:40px; height:40px; background:var(--slot); border:2px solid; border-color:var(--slotd) var(--slotl) var(--slotl) var(--slotd); position:relative; display:flex; align-items:center; justify-content:center; }
   .slot.big { width:52px; height:52px; }
@@ -40,9 +41,9 @@
   #tip .stt { color:#9ad; font-size:12px; margin-top:3px; }
   .tipbox { background:#1a1022; border:1px solid #2a0a5e; padding:6px 10px; margin:6px 0 4px; font-size:13px; line-height:1.4; display:inline-block; }
   #tip .blue { color:#6c8cff; font-size:12px; font-style:italic; }
-  h2 { font-size:18px; margin:0 0 4px; display:flex; align-items:center; gap:10px; }
+  h2 { font-size:22px; margin:0 0 6px; display:flex; align-items:center; gap:10px; }
   .nav { display:flex; gap:6px; margin:8px 0 14px; flex-wrap:wrap; }
-  .sect { margin:18px 0 8px; color:var(--acc); font-weight:600; font-size:13px; text-transform:uppercase; letter-spacing:.05em; }
+  .sect { margin:18px 0 8px; color:var(--acc); font-weight:600; font-size:15px; }
   .rc { display:inline-flex; vertical-align:top; align-items:center; gap:14px; background:#c6c6c6; color:#3f3f3f; padding:10px 14px; margin:0 10px 10px 0; border:2px solid; border-color:#fff #555 #555 #fff; position:relative; }
   .g3 { display:grid; grid-template-columns:repeat(3,40px); gap:0; }
   .arrow { font-size:26px; color:#8b8b8b; font-weight:bold; }
@@ -57,35 +58,67 @@
   .hint { color:var(--dim); font-size:13px; }
   .hint kbd { background:#333; border:1px solid #555; padding:0 4px; border-radius:3px; font-size:12px; }
   table.fuel { border-collapse:collapse; }
-  table.fuel td, table.fuel th { padding:3px 10px; border-bottom:1px solid #333; text-align:left; }
+  table.fuel td, table.fuel th { padding:3px 10px; border-bottom:1px solid var(--line); text-align:left; }
   table.fuel th { color:var(--dim); font-weight:500; cursor:pointer; }
   table.fuel tr:hover td { background:#2c2c36; }
   .rowit { display:flex; align-items:center; gap:8px; cursor:pointer; }
   a { color:var(--acc); }
-  #tabs { display:flex; gap:2px; }
-  #tabs .tab { background:#23232c; color:#cfcfd8; border:1px solid #444; border-bottom:2px solid transparent; padding:6px 12px; cursor:pointer; font-size:13.5px; }
-  #tabs .tab:hover { background:#30303c; }
-  #tabs .tab.on { background:#2d3d4a; color:#fff; border-color:#4a6a80; border-bottom-color:var(--acc); }
-  .gnav { display:flex; flex-wrap:wrap; gap:8px; margin:8px 0 18px; }
-  .gcard { background:#24242d; border:1px solid #3a3a48; border-radius:6px; padding:10px 14px; cursor:pointer; min-width:190px; flex:1 1 190px; max-width:260px; }
-  .gcard:hover, .gcard.on { border-color:var(--acc); background:#2a3340; }
-  .gcard b { display:block; color:#fff; margin-bottom:2px; } .gcard span { color:var(--dim); font-size:12.5px; }
-  .guide { max-width:1100px; }
-  .guide h3 { margin:22px 0 8px; font-size:16px; color:var(--acc); }
-  .guide p, .guide li { line-height:1.55; }
-  .guide ol, .guide ul { padding-left:22px; margin:6px 0; }
-  .guide .row { display:flex; gap:22px; flex-wrap:wrap; align-items:flex-start; }
-  .guide table { border-collapse:collapse; margin:6px 0 10px; }
-  .guide td, .guide th { padding:5px 10px; border-bottom:1px solid #333; text-align:left; vertical-align:middle; }
-  .guide th { color:var(--dim); font-weight:500; }
+  #tabs { display:flex; gap:4px; flex-wrap:wrap; }
+  #tabs .tab { background:none; color:var(--dim); border:0; border-radius:8px; padding:7px 12px; cursor:pointer; font:inherit; }
+  #tabs .tab:hover { background:var(--panel2); color:#fff; }
+  #tabs .tab.on { background:#24485e; color:#fff; font-weight:600; }
+  /* card grids (home, guide overview) */
+  .page { max-width:1100px; margin:0 auto; }
+  .lead { color:var(--dim); font-size:15px; margin:0 0 18px; max-width:70ch; }
+  .grp { margin:26px 0 10px; font-size:13px; font-weight:600; color:var(--dim); }
+  .cards { display:grid; grid-template-columns:repeat(auto-fill,minmax(250px,1fr)); gap:12px; }
+  .gcard { display:flex; gap:14px; align-items:center; background:var(--panel); border:1px solid var(--line); border-radius:var(--r); padding:14px; color:var(--txt); text-decoration:none; }
+  .gcard:hover { border-color:var(--acc); background:var(--panel2); }
+  .gcard b { display:block; color:#fff; font-size:15px; } .gcard small { color:var(--dim); font-size:13px; line-height:1.35; display:block; margin-top:2px; }
+  .gico { flex:none; width:32px; height:32px; }
+  /* guide pages: side navigation, article, section list */
+  .shell { display:grid; grid-template-columns:210px minmax(0,1fr) 170px; gap:32px; max-width:1320px; margin:0 auto; align-items:start; }
+  .shell.wideart { grid-template-columns:210px minmax(0,1fr); }
+  .side, .toc { position:sticky; top:0; }
+  .side .grp { margin:16px 0 4px 10px; font-size:12px; } .side .grp:first-child { margin-top:0; }
+  .side a { display:flex; align-items:center; gap:9px; padding:6px 10px; border-radius:8px; color:var(--txt); text-decoration:none; font-size:13.5px; }
+  .side a:hover { background:var(--panel2); } .side a.on { background:#24485e; color:#fff; font-weight:600; }
+  .side .gico { width:20px; height:20px; } .side .gico .ic, .side .gico svg.cube { width:20px; height:20px; }
+  .toc { font-size:13px; } .toc b { color:var(--dim); font-weight:600; }
+  .toc button { display:block; width:100%; text-align:left; background:none; border:0; border-left:2px solid var(--line); color:var(--dim); font:inherit; padding:5px 0 5px 12px; cursor:pointer; }
+  .toc b + button { margin-top:8px; }
+  .toc button:hover { color:#fff; border-color:var(--acc); }
+  .ghead { display:flex; align-items:center; gap:16px; margin-bottom:18px; }
+  .ghead h2 { font-size:26px; line-height:1.2; margin:0; } .ghead p { margin:3px 0 0; color:var(--dim); font-size:15px; }
+  .ghead .gico { width:48px; height:48px; } .ghead .gico .ic, .ghead .gico svg.cube { width:48px; height:48px; }
+  .short { background:#1b2c38; border:1px solid #2c4c60; border-radius:var(--r); padding:14px 18px; margin-bottom:14px; }
+  .short b.t { color:var(--acc); } .short ul { margin:6px 0 0; }
+  .sec { background:var(--panel); border:1px solid var(--line); border-radius:var(--r); padding:18px 20px; margin-bottom:14px; scroll-margin-top:10px; }
+  .sec > :first-child { margin-top:0; } .sec > :last-child { margin-bottom:0; }
+  .pn { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin:20px 0 30px; }
+  .pn a { background:var(--panel); border:1px solid var(--line); border-radius:var(--r); padding:12px 16px; text-decoration:none; color:#fff; font-weight:600; }
+  .pn a:hover { border-color:var(--acc); } .pn a small { display:block; color:var(--dim); font-weight:400; } .pn a:last-child { text-align:right; grid-column:2; }
+  .yes, .no { display:inline-block; width:20px; height:20px; line-height:20px; border-radius:50%; text-align:center; font-weight:700; font-size:12px; margin-right:4px; }
+  .yes { background:#1f4a33; color:#7ee2a8; } .no { background:#552a2d; color:#ffa3a3; }
+  .guide h3 { margin:0 0 10px; font-size:18px; color:#fff; }
+  .guide p, .guide li { line-height:1.6; max-width:75ch; }
+  .guide li { margin:4px 0; }
+  .guide ol, .guide ul { padding-left:22px; margin:8px 0; }
+  .guide .row { display:flex; gap:26px; flex-wrap:wrap; align-items:flex-start; }
+  .guide .tw { overflow-x:auto; margin:10px 0; }
+  .guide table { border-collapse:collapse; width:100%; }
+  .guide td, .guide th { padding:8px 12px 8px 0; border-bottom:1px solid var(--line); text-align:left; vertical-align:middle; }
+  .guide tr:last-child td { border-bottom:0; }
+  .guide th { color:var(--dim); font-weight:600; font-size:13px; }
   .layer { text-align:center; }
   .layer .lbl { color:var(--dim); font-size:12px; margin-bottom:4px; }
-  .lg { display:grid; gap:0; background:#c6c6c6; padding:6px; border:2px solid; border-color:#fff #555 #555 #fff; }
+  .lg { display:grid; gap:0; width:max-content; margin:0 auto; background:#c6c6c6; padding:6px; border:2px solid; border-color:#fff #555 #555 #fff; }
   .lg .slot { width:44px; height:44px; }
-  .lg .air { background:repeating-linear-gradient(45deg,#6d6d6d,#6d6d6d 4px,#7b7b7b 4px,#7b7b7b 8px); }
+  .lg .air, .legend .air { background:repeating-linear-gradient(45deg,#6d6d6d,#6d6d6d 4px,#7b7b7b 4px,#7b7b7b 8px); }
   .lg .mark { outline:3px solid #ffd54a; outline-offset:-3px; }
-  .note { background:#2b2a1e; border-left:3px solid #d9a521; padding:7px 12px; margin:10px 0; color:#e9e2c8; }
-  .warn { background:#2e1f1f; border-left:3px solid #e05555; padding:7px 12px; margin:10px 0; color:#f0d0d0; }
+  .note, .warn { border-radius:8px; padding:11px 14px; margin:12px 0; line-height:1.55; }
+  .note { background:#2e2a1a; color:#f0e4bd; }
+  .warn { background:#381f22; color:#f7d2d2; }
   .legend { display:flex; gap:14px; flex-wrap:wrap; margin:6px 0; font-size:13px; color:#ccc; align-items:center; }
   .legend .slot { width:30px; height:30px; }
   .legend .slot .ic, .legend .slot svg.cube { width:24px; height:24px; }
@@ -106,7 +139,7 @@
   .an:hover, .an.hl { filter:brightness(1.25); box-shadow:0 0 0 2px #000, 0 0 14px 4px #ffd54a; z-index:2; }
   .an.dim { opacity:.25; }
   #tip .ay { color:#ffff55; } #tip .ag { color:#55ff55; } #tip .ad { color:#ddd; font-size:13px; } #tip .ac { color:#aaa; font-size:12px; font-style:italic; margin-top:3px; }
-  table.alist td { vertical-align:top; padding:4px 10px; border-bottom:1px solid #333; font-size:13px; }
+  table.alist td { vertical-align:top; padding:4px 10px; border-bottom:1px solid var(--line); font-size:13px; }
   table.alist td:first-child { width:44px; }
   /* ore map */
   .oregrid { display:flex; gap:18px; align-items:flex-start; flex-wrap:wrap; }
@@ -115,13 +148,22 @@
   #oremap .ax { fill:#999; font-size:11px; }
   .violin { transition:opacity .15s; }
   #oremap.focus .violin { opacity:.18; } #oremap.focus .violin.on { opacity:1; }
-  table.ores td, table.ores th { padding:4px 10px; border-bottom:1px solid #333; text-align:left; font-size:13px; }
+  table.ores td, table.ores th { padding:4px 10px; border-bottom:1px solid var(--line); text-align:left; font-size:13px; }
   table.ores th { color:var(--dim); font-weight:500; }
   table.ores tr:hover td { background:#2c2c36; }
   .sw { display:inline-block; width:11px; height:11px; border-radius:2px; margin-right:6px; vertical-align:-1px; border:1px solid #000; }
   .bar { height:8px; background:#444; border-radius:4px; overflow:hidden; width:120px; display:inline-block; vertical-align:middle; }
   .bar i { display:block; height:100%; }
 
+  @media (max-width: 1150px) { .shell { grid-template-columns:200px minmax(0,1fr); gap:24px; } .toc { display:none; } }
+  @media (max-width: 760px) {
+    #left { padding:14px; } #q { margin-left:0; max-width:none; }
+    .shell, .shell.wideart { grid-template-columns:minmax(0,1fr); gap:14px; }
+    .side { position:static; display:flex; overflow-x:auto; gap:4px; padding-bottom:6px; } .side .grp { display:none; } .side a { flex:none; background:var(--panel); } 
+    .sec { padding:14px; } .ghead h2 { font-size:22px; }
+    .lg .slot { width:36px; height:36px; }
+    .guide .row { flex-direction:column; gap:14px; } .guide .row > div { min-width:0 !important; flex:none !important; max-width:100%; overflow-x:auto; } .layer { overflow-x:auto; }
+  }
   @media (max-width: 900px) { main { flex-direction:column; } #right { max-width:none; flex:1 1 50%; border-left:0; border-top:1px solid #000; } }
 </style>
 </head>
@@ -130,15 +172,14 @@
   <filter id="tint"><feColorMatrix type="matrix" values="0.47 0 0 0 0  0 0.74 0 0 0  0 0 0.32 0 0  0 0 0 1 0"/></filter>
 </svg>
 <header>
-  <h1>MiTE: Breaking Everything <small>– wiki from the game files</small></h1>
-  <nav id="tabs"><button class="tab" data-tab="home">📖 Recipes</button><button class="tab" data-tab="guide">🧭 Guides</button><button class="tab" data-tab="ores">⛏ Ore Heights</button><button class="tab" data-tab="ach">🏆 Achievements</button></nav>
-  <input id="q" placeholder="Search items …  (e.g. pickaxe, copper, furnace)" autocomplete="off">
-  <label class="chk"><input type="checkbox" id="onlyr"> only with recipe</label>
+  <h1><a href="#home">MiTE: Breaking Everything</a></h1>
+  <nav id="tabs"><button class="tab" data-tab="home">Recipes</button><button class="tab" data-tab="guide">Guides</button><button class="tab" data-tab="ores">Ore Heights</button><button class="tab" data-tab="ach">Achievements</button></nav>
+  <input id="q" placeholder="Search items, e.g. copper" aria-label="Search items" autocomplete="off">
   <button class="tb" id="bBack" title="Back (Backspace)">← Back</button>
 </header>
 <main>
   <section id="left"></section>
-  <aside id="right"><div id="gridinfo"></div><div id="grid"></div></aside>
+  <aside id="right"><div id="gridbar"><span id="gridinfo"></span><label class="chk"><input type="checkbox" id="onlyr"> only with recipe</label></div><div id="grid"></div></aside>
 </main>
 <div id="tip"></div>
 <script src="data.js"></script>
@@ -238,10 +279,11 @@ function coreSmeltCard(r) {
 const left = document.getElementById('left');
 let hist = [], cur = null;
 function go(v, push = true) { if (push && cur) hist.push(cur); cur = v; render(); location.hash = v.t + (v.k ? '/' + v.k : ''); }
+const inGuide = t => ['guide', 'fuel', 'heat', 'core'].includes(t);
 function render() {
   const v = cur;
-  document.body.classList.toggle('wide', !!v && (v.t === 'ach' || v.t === 'ores' || v.t === 'guide'));
-  const tabOf = !v || ['home', 'r', 'u'].includes(v.t) ? 'home' : ['guide', 'fuel', 'heat', 'core'].includes(v.t) ? 'guide' : v.t;
+  document.body.classList.toggle('wide', !!v && (v.t === 'ach' || v.t === 'ores' || inGuide(v.t)));
+  const tabOf = !v || ['home', 'r', 'u'].includes(v.t) ? 'home' : inGuide(v.t) ? 'guide' : v.t;
   document.querySelectorAll('#tabs .tab').forEach(b => b.classList.toggle('on', b.dataset.tab === tabOf));
   if (!v || v.t === 'home') return home();
   if (v.t === 'fuel') return fuel();
@@ -275,35 +317,40 @@ function render() {
 function coreView() {
   const by = {};
   D.core.forEach(r => (by[r.core || 'any'] = by[r.core || 'any'] || []).push(r));
-  let h = `<h2>Furnace Core</h2><p class="hint">The Furnace Core is a multiblock furnace from this modpack. Metal tools, weapons and armor are <b>cast</b> here instead of crafted: the pattern goes into the 3×3 grid and the core has to reach the listed temperature. Ores and nuggets are melted into ingots with an <b>Obsidian Ingot Mould</b>. <a href="#guide/core">How to build it →</a></p>`;
+  let h = `<h2>All Furnace Core recipes</h2><p class="hint">The Furnace Core is a multiblock furnace from this modpack. Metal tools, weapons and armor are <b>cast</b> here instead of crafted: the pattern goes into the 3×3 grid and the core has to reach the listed temperature. Ores and nuggets are melted into ingots with an <b>Obsidian Ingot Mould</b>. <a href="#guide/core">How to build it →</a></p>`;
   h += `<div class="sect">Melting (${D.coreSmelt.length})</div>` + D.coreSmelt.map(coreSmeltCard).join('');
   Object.keys(by).forEach(c => { h += `<div class="sect">Casting – core: ${esc(c)} (${by[c].length})</div>` + by[c].map(coreCard).join(''); });
-  left.innerHTML = h; left.scrollTop = 0;
+  shell('core', h); left.scrollTop = 0;
 }
 function home() {
   left.innerHTML = `<h2>Recipe book</h2>
-  <p class="hint">All data comes straight from the MiTE game files: ${D.recipes.length} crafting recipes, ${D.core.length} Furnace Core casting recipes, ${D.coreSmelt.length} melting recipes, ${D.smelt.length} furnace recipes, ${listKeys.length} items.</p>
-  <p class="hint"><b>Important:</b> in this modpack metal tools, weapons and armor are not crafted at the workbench – they are cast in the <a href="#" data-goview="core">Furnace Core</a>. New here? Start with the <a href="#guide">Guides</a>.</p>
-  <p class="hint">Click an item on the right: <kbd>left click</kbd> shows how to make it, <kbd>right click</kbd> shows what it is used for. While hovering an item you can also press <kbd>R</kbd> / <kbd>U</kbd>. <kbd>Backspace</kbd> goes back.</p>
-  <div class="sect">Quick start</div>
+  <p class="lead">${listKeys.length} items and ${D.recipes.length + D.core.length + D.coreSmelt.length + D.smelt.length} recipes, taken straight from the MiTE game files.</p>
+  <div class="cards">
+    ${linkCard('#guide', K('Knowledge Book') || '340:0', 'Guides', 'New here? Start with these')}
+    ${linkCard('#ores', '56:0', 'Ore heights', 'Where to dig for what')}
+    ${linkCard('#core', K('Stone Furnace Core'), 'Furnace Core recipes', 'Metal tools and armor are cast here, not crafted')}
+  </div>
+  <div class="sect">How to use</div>
+  <p class="hint"><kbd>Left click</kbd> an item to see how to make it, <kbd>right click</kbd> to see what it is used for. <kbd>R</kbd> and <kbd>U</kbd> do the same while hovering. <kbd>Backspace</kbd> goes back.</p>
+  <div class="sect">Common items</div>
   <div>${['Flint','Flint hatchet','Flint knife','Copper pickaxe','Copper ingot','Furnace','Iron Pickaxe','Mithril ingot']
      .map(n => listKeys.find(k => I[k].n === n)).filter(Boolean).map(k => `<div class="rc" style="padding:6px 10px">${slot([k,1])}<span class="rowit" data-k="${k}">${esc(I[k].n)}</span></div>`).join('')}</div>`;
 }
 let fuelSort = 'heat';
 function fuel() {
   const ks = listKeys.filter(k => I[k].burn).sort((a, b) => fuelSort === 'name' ? I[a].n.localeCompare(I[b].n) : (I[b][fuelSort] - I[a][fuelSort]) || (I[b].burn - I[a].burn));
-  left.innerHTML = `<h2>Fuels</h2><p class="hint">The fuel's heat level must be at least the heat the recipe needs, and the furnace must be able to handle that heat.</p>
+  shell('fuel', `<h2>All fuels</h2><p class="hint">The fuel's heat level must be at least the heat the recipe needs, and the furnace must be able to handle that heat.</p>
   <table class="fuel"><tr><th data-s="name">Item</th><th data-s="burn">Burn time</th><th data-s="heat">Heat</th></tr>
-  ${ks.map(k => `<tr><td><span class="rowit" data-k="${k}">${slot([k,1])} ${esc(I[k].n)}</span></td><td>${I[k].burn} ticks (${(I[k].burn/20).toFixed(1)} s)</td><td>${I[k].heat}</td></tr>`).join('')}</table>`;
+  ${ks.map(k => `<tr><td><span class="rowit" data-k="${k}">${slot([k,1])} ${esc(I[k].n)}</span></td><td>${I[k].burn} ticks (${(I[k].burn/20).toFixed(1)} s)</td><td>${I[k].heat}</td></tr>`).join('')}</table>`);
 }
 function heat() {
-  let h = `<h2>Furnaces &amp; heat levels</h2><p class="hint">Every furnace has a maximum heat level. A recipe with heat N needs a furnace with at least N and a fuel with at least N.</p>`;
+  let h = `<h2>All furnace recipes by heat</h2><p class="hint">Every furnace has a maximum heat level. A recipe with heat N needs a furnace with at least N and a fuel with at least N.</p>`;
   Object.keys(D.furnaces).sort().forEach(lv => {
     h += `<div class="sect">Heat ${lv}: ${D.furnaces[lv].map(esc).join(', ')}</div>`;
     const rs = D.smelt.filter(r => r.h == lv);
     h += rs.length ? rs.map(smeltCard).join('') : '<div class="hint">–</div>';
   });
-  left.innerHTML = h;
+  shell('heat', h); left.scrollTop = 0;
 }
 
 // ---- in-game tooltip (§ colour codes)
@@ -459,29 +506,59 @@ document.addEventListener('click', e => {
 // ================= Guides =================
 const K = n => Object.keys(I).find(k => I[k].n === n && hasRecipe.has(k)) || listKeys.find(k => I[k].n === n) || Object.keys(I).find(k => I[k].n === n);
 const cell = (k, mark) => k ? `<div class="slot it${mark ? ' mark' : ''}" data-k="${k}">${icon(k)}</div>` : `<div class="slot air" title="empty (air)"></div>`;
-const layerGrid = (rows, label) => `<div class="layer"><div class="lbl">${label}</div><div class="lg" style="grid-template-columns:repeat(${rows[0].length},44px)">${rows.flat().map(c => cell(c && c.k, c && c.m)).join('')}</div></div>`;
+const layerGrid = (rows, label) => `<div class="layer"><div class="lbl">${label}</div><div class="lg" style="grid-template-columns:repeat(${rows[0].length},max-content)">${rows.flat().map(c => cell(c && c.k, c && c.m)).join('')}</div></div>`;
 const lgItem = (k, txt) => `<span style="display:flex;align-items:center;gap:6px">${k ? `<div class="slot it" data-k="${k}">${icon(k)}</div>` : '<div class="slot air"></div>'}${txt}</span>`;
+const GROUPS = [['basics', 'First steps'], ['metal', 'Metalworking'], ['food', 'Food and animals'], ['explore', 'Exploring']];
+// i = icon, s = "In short" box
 const GUIDES = [
-  {id: 'start', t: 'Getting started', d: 'What is different in MiTE and what to do first'},
-  {id: 'furnaces', t: 'Furnaces & heat', d: 'Which furnace smelts what'},
-  {id: 'core', t: 'Building the Furnace Core', d: '3×3×3 multiblock for casting tools'},
-  {id: 'alloy', t: 'Alloying (Bronze, Steel …)', d: 'Upgrading tools in the Smelting Furnace'},
-  {id: 'tools', t: 'Tool wear & quality', d: 'Why your pickaxe breaks so fast'},
-  {id: 'gravel', t: 'Metal from gravel', d: 'Nuggets without mining ore'},
-  {id: 'animals', t: 'Animals', d: 'Why they turn grey and how to keep them safe'},
-  {id: 'farming', t: 'Farming crops', d: 'Growth, blight and trampling'},
-  {id: 'underworld', t: 'Getting to the Underworld', d: 'The deep portal and Element Obsidian'},
+  {id: 'start', g: 'basics', i: K('Flint hatchet'), t: 'Getting started', d: 'What is different in MiTE'},
+  {id: 'gravel', g: 'basics', i: '13:0', t: 'Metal from gravel', d: 'Nuggets without mining ore', s: ['Dig gravel with a shovel to find copper, silver and gold nuggets.', 'Melt 9 nuggets into 1 ingot in the Furnace Core.']},
+  {id: 'tools', g: 'basics', i: K('Copper pickaxe'), t: 'Tool wear and quality', d: 'Why your pickaxe breaks so fast', s: ['A copper pickaxe lasts for about 20 stone.', 'Use a war hammer for ore and a flint pickaxe for stone.']},
+  {id: 'furnaces', g: 'metal', i: K('Furnace'), t: 'Furnaces and heat', d: 'Which furnace smelts what', s: ['Furnace and fuel must both reach the heat of the recipe.', 'Copper and iron need heat 2, mithril 3, adamantium 4.']},
+  {id: 'core', g: 'metal', i: K('Stone Furnace Core'), t: 'Building the Furnace Core', d: 'The 3×3×3 furnace for metal tools', s: ['Build a hollow 3×3×3 cube and leave the center empty.', 'Place the core block last, in the middle of one side.']},
+  {id: 'alloy', g: 'metal', i: K('Bronze Pickaxe'), t: 'Alloying', d: 'Bronze, silver-copper and steel', s: ['Only the Smelting Furnace can alloy.', 'Only unused tools and armor are accepted.']},
+  {id: 'animals', g: 'food', i: '344:0', t: 'Animals', d: 'Why they turn grey and how to keep them safe', s: ['Every animal needs food, normal water and space, outdoors.', 'Put a wooden fence nearby, or animals can disappear.', 'Fences do not stop zombies. A floating platform does.']},
+  {id: 'farming', g: 'food', i: '296:0', t: 'Farming crops', d: 'Growth, blight and trampling', s: ['Full daylight, normal water within 4 blocks, different crops in alternating rows.', 'Remove blighted plants at once.', 'Walking on crops is fine, jumping is not.']},
+  {id: 'underworld', g: 'explore', i: K('Element Obsidian'), t: 'Getting to the Underworld', d: 'The deep portal and Element Obsidian', s: ['Build a portal from Element Obsidian, directly on bedrock.', 'A deep portal made of normal obsidian does not light.']},
 ];
+const REFS = [['fuel', '263:0', 'All fuels', 'Burn time and heat'], ['heat', K('Obsidian furnace'), 'Furnace recipes', 'Sorted by heat level'], ['core', K('Obsidian Ingot Mould'), 'Furnace Core recipes', 'Casting and melting']];
+const gico = k => `<span class="gico">${icon(k || '1:0')}</span>`;
+const linkCard = (href, k, t, d) => `<a class="gcard" href="${href}">${gico(k)}<span><b>${t}</b><small>${d}</small></span></a>`;
+const sideNav = on => `<nav class="side" aria-label="Guides">${GROUPS.map(([g, n]) => `<div class="grp">${n}</div>` + GUIDES.filter(x => x.g === g).map(x => `<a href="#guide/${x.id}"${x.id === on ? ' class="on" aria-current="page"' : ''}>${gico(x.i)}${x.t}</a>`).join('')).join('')}
+  <div class="grp">Lists</div>${REFS.map(([t, k, n]) => `<a href="#${t}"${'ref-' + t === on ? ' class="on" aria-current="page"' : ''}>${gico(k)}${n}</a>`).join('')}</nav>`;
+function shell(ref, html) { left.innerHTML = `<div class="shell wideart">${sideNav('ref-' + ref)}<div>${html}</div></div>`; showNav(); }
+// phones: the side navigation is a scrolling row, keep the current page visible
+function showNav() { const n = left.querySelector('.side'), a = n && n.querySelector('.on'); if (a && n.scrollWidth > n.clientWidth) n.scrollLeft = a.offsetLeft - n.offsetLeft - 20; }
+function guideIndex() {
+  left.innerHTML = `<div class="page"><h2>Guides</h2><p class="lead">Short explanations for the things MiTE does differently.</p>
+    ${GROUPS.map(([g, n]) => `<div class="grp">${n}</div><div class="cards">${GUIDES.filter(x => x.g === g).map(x => linkCard('#guide/' + x.id, x.i, x.t, x.d)).join('')}</div>`).join('')}
+    <div class="grp">Lists</div><div class="cards">${REFS.map(([t, k, n, d]) => linkCard('#' + t, k, n, d)).join('')}</div></div>`;
+  left.scrollTop = 0;
+}
 let coreSel = 'stone';
 function guideView(id) {
-  id = id || 'start';
-  let h = `<div class="guide"><h2>Guides</h2><div class="gnav">${GUIDES.map(g => `<div class="gcard ${g.id === id ? 'on' : ''}" data-guide="${g.id}"><b>${g.t}</b><span>${g.d}</span></div>`).join('')}</div>`;
-  h += (GUIDE_BODY[id] || GUIDE_BODY.start)();
-  left.innerHTML = h + '</div>'; left.scrollTop = 0;
+  const n = GUIDES.findIndex(x => x.id === id); if (n < 0) return guideIndex();
+  const g = GUIDES[n], prev = GUIDES[n - 1], next = GUIDES[n + 1];
+  const body = GUIDE_BODY[id]().replace(/✅/g, '<span class="yes" role="img" aria-label="yes">✓</span>').replace(/❌/g, '<span class="no" role="img" aria-label="no">✕</span>');
+  left.innerHTML = `<div class="shell">${sideNav(id)}<article class="guide">
+    <div class="ghead">${gico(g.i)}<div><h2>${g.t}</h2><p>${g.d}</p></div></div>
+    ${g.s ? `<div class="short"><b class="t">In short</b><ul>${g.s.map(x => `<li>${x}</li>`).join('')}</ul></div>` : ''}
+    <div id="gbody">${body}</div>
+    <div class="pn">${prev ? `<a href="#guide/${prev.id}"><small>← Previous</small>${prev.t}</a>` : ''}${next ? `<a href="#guide/${next.id}"><small>Next →</small>${next.t}</a>` : ''}</div>
+  </article><aside class="toc"></aside></div>`;
+  // every h3 starts a new section card
+  const b = document.getElementById('gbody'), secs = []; let sec = null;
+  [...b.children].forEach(el => { if (!sec || el.tagName === 'H3') { sec = document.createElement('section'); sec.className = 'sec'; secs.push(sec); } sec.appendChild(el); });
+  b.replaceChildren(...secs);
+  b.querySelectorAll('table').forEach(t => { const w = document.createElement('div'); w.className = 'tw'; t.replaceWith(w); w.appendChild(t); });
+  const heads = [...b.querySelectorAll('h3')];
+  if (heads.length > 1) { const toc = left.querySelector('.toc'); toc.innerHTML = '<b>On this page</b>';
+    heads.forEach(x => { const a = document.createElement('button'); a.textContent = x.textContent; a.onclick = () => x.parentNode.scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'}); toc.appendChild(a); }); }
+  left.scrollTop = 0; showNav();
 }
 const GUIDE_BODY = {
-  start: () => `<h3>Getting started</h3>
-    <p>MiTE (Minecraft is Too Easy) makes everything slower and harder. The most important differences in this pack:</p>
+  start: () => `<h3>The biggest differences</h3>
+    <p>MiTE (Minecraft is Too Easy) makes everything slower and harder.</p>
     <ul>
       <li><b>Tools have harvest levels.</b> Flint is level 1, copper/silver/bronze level 2, iron level 3, mithril 4, adamantium 5. A block needs a tool of at least its level. → <a href="#guide/tools">Tool wear</a></li>
       <li><b>Metal tools, weapons and armor are cast in the Furnace Core</b>, not crafted at the workbench. → <a href="#guide/core">Furnace Core</a></li>
@@ -490,21 +567,22 @@ const GUIDE_BODY = {
       <li><b>Animals need food, water and space</b>, or they turn grey and stop producing. → <a href="#guide/animals">Animals</a> and <a href="#guide/farming">Farming</a></li>
       <li><b>Mithril and adamantium only exist in the Underworld.</b> → <a href="#guide/underworld">Underworld</a> and <a href="#ores/under">ore heights</a></li>
     </ul>
-    <h3>Useful pages</h3>
-    <p><a href="#" data-goview="fuel">All fuels</a> · <a href="#" data-goview="heat">All furnace recipes by heat</a> · <a href="#" data-goview="core">All Furnace Core recipes</a></p>`,
+    <h3>A good order to read</h3>
+    <p><a href="#guide/gravel">Metal from gravel</a> for your first nuggets, then <a href="#guide/core">the Furnace Core</a> to cast tools, then <a href="#guide/animals">animals</a> and <a href="#guide/farming">crops</a> for food.</p>`,
 
   furnaces: () => {
     const rows = [
       ['Campfire', 1, 'Cooking food, simple smelting'], ['Clay furnace', 1, 'Early smelting'], ['Sandstone furnace', 1, 'Early smelting'],
       ['Furnace', 2, 'Copper, silver, gold, iron ore'], ['Smelting Furnace', 2, 'Like a furnace, plus a 2nd input slot for alloying'],
       ['Obsidian furnace', 3, 'Mithril ore'], ['Netherrack furnace', 4, 'Adamantium ore']];
-    return `<h3>Furnaces & heat levels</h3>
-    <p>Every furnace has a <b>maximum heat level</b>. A recipe that needs heat N only works in a furnace that reaches at least N, and the fuel must burn at least that hot too (<a href="#" data-goview="fuel">fuel list</a>).</p>
+    return `<h3>Heat levels</h3>
+    <p>Every furnace has a <b>maximum heat level</b>. A recipe that needs heat N only works in a furnace that reaches at least N, and the fuel must burn at least that hot too (<a href="#fuel">fuel list</a>).</p>
     <table><tr><th></th><th>Furnace</th><th>Heat</th><th>Good for</th></tr>
     ${rows.map(([n, hv, t]) => { const k = K(n); return `<tr><td>${k ? `<div class="slot it" data-k="${k}">${icon(k)}</div>` : ''}</td><td>${esc(n)}</td><td><span class="badge heat">${hv}</span></td><td>${t}</td></tr>`; }).join('')}</table>
     <div class="note">Most furnaces are crafted as a ring of 8 blocks with the middle empty (cobblestone → Furnace, obsidian → Obsidian furnace, netherrack → Netherrack furnace). Click a furnace to see its recipe.</div>
+    <h3>By-products and alloys</h3>
     <p>The normal furnaces also have an extra <b>output</b> slot for by-products. Only the <b>Smelting Furnace</b> has a second <b>input</b> slot – that is the one for <a href="#guide/alloy">alloying</a>.</p>
-    <p><a href="#" data-goview="heat">→ All furnace recipes sorted by heat</a></p>`;
+    <p><a href="#heat">→ All furnace recipes sorted by heat</a></p>`;
   },
 
   core: () => {
@@ -512,7 +590,7 @@ const GUIDE_BODY = {
                 obsidian: {casing: '49:0', core: K('Obsidian Furnace Core'), n: 'Obsidian', temp: 'up to 4630 °C', what: 'everything above plus mithril'},
                 nether: {casing: '87:0', core: K('Nether Furnace Core'), n: 'Nether', temp: '6210 °C', what: 'adamantium'}};
     const c = T3[coreSel], C = {k: c.casing}, X = {k: c.core, m: 1}, A = null;
-    return `<h3>Building the Furnace Core</h3>
+    return `<h3>Shape</h3>
     <div class="chips">${Object.entries(T3).map(([id, x]) => `<span class="chip ${id === coreSel ? 'on' : ''}" data-coresel="${id}">${x.n} core</span>`).join('')}</div>
     <p>The Furnace Core is a <b>hollow 3×3×3 cube</b>: 26 casing blocks around one empty block in the middle. The core block replaces the middle block of one side.</p>
     <div class="legend">${lgItem(c.casing, esc(nm(c.casing)) + ' (casing)')}${lgItem(c.core, esc(nm(c.core)) + ' (core, faces you)')}${lgItem(null, 'empty / air')}</div>
@@ -521,21 +599,24 @@ const GUIDE_BODY = {
       ${layerGrid([[C, C, C], [C, A, C], [C, X, C]], 'Middle layer (seen from above)')}
       ${layerGrid([[C, C, C], [C, C, C], [C, C, C]], 'Top layer')}
     </div>
+    <h3>Step by step</h3>
     <ol>
       <li>Craft the core: <a href="#r/${c.core}">${esc(nm(c.core))}</a> (8 × ${esc(nm(c.casing))} around a metal workbench).</li>
       <li>Build the bottom 3×3 layer, then the middle ring (leave the center <b>empty</b> and one side-middle open), then the top 3×3 layer.</li>
       <li><b>Place the core last</b> into the open side-middle spot, standing in front of it. When the structure is correct the whole cube turns into a furnace.</li>
       <li>Open the core: put the 3×3 pattern in, add fuel and wait until the temperature is reached.</li>
     </ol>
+    <h3>The three cores</h3>
     <table><tr><th>Core</th><th>Casing</th><th>Max temperature</th><th>Can cast / melt</th></tr>
     ${Object.values(T3).map(x => `<tr><td>${x.core ? `<span class="rowit" data-k="${x.core}">${slot([x.core, 1])} ${esc(nm(x.core))}</span>` : ''}</td><td>${esc(nm(x.casing))}</td><td>${x.temp}</td><td>${x.what}</td></tr>`).join('')}</table>
-    <div class="note"><b>Ingots from ore and nuggets:</b> put an <a href="#r/${K('Obsidian Ingot Mould')}">Obsidian Ingot Mould</a> (flint knife + obsidian) into the core together with the ore or <b>9 nuggets</b>. Melting points: tin 232 °C, silver 962 °C, copper 1084 °C, iron 1535 °C, mithril 4630 °C, adamantium 6210 °C.</div>
-    <p><a href="#" data-goview="core">→ All Furnace Core recipes</a></p>`;
+    <h3>Ingots from ore and nuggets</h3>
+    <p>Put an <a href="#r/${K('Obsidian Ingot Mould')}">Obsidian Ingot Mould</a> (flint knife + obsidian) into the core together with the ore or <b>9 nuggets</b>. Melting points: tin 232 °C, silver 962 °C, copper 1084 °C, iron 1535 °C, mithril 4630 °C, adamantium 6210 °C.</p>
+    <p><a href="#core">→ All Furnace Core recipes</a></p>`;
   },
 
   alloy: () => {
     const sf = K('Smelting Furnace'), pk = K('Copper pickaxe'), tin = K('Tin Ingot'), coal = K('Coal'), bp = K('Bronze Pickaxe');
-    return `<h3>Alloying in the Smelting Furnace</h3>
+    return `<h3>How it works</h3>
     <p>Only the <a href="#r/${sf}">Smelting Furnace</a> can alloy – it is the only furnace with a second input slot. Craft it from a furnace plus 4 copper ingots (or 4 silver, or 2 iron + 6 stone). It has heat 2.</p>
     <div class="row"><div class="gui">
       <span>top input:</span>${cell(pk)}<span style="grid-row:span 3;font-size:26px;color:#777">➜</span><div style="grid-row:span 3">${cell(bp)}</div>
@@ -545,6 +626,7 @@ const GUIDE_BODY = {
       <ol><li><b>Top:</b> a <b>brand-new</b> tool or armor piece.</li><li><b>Left:</b> the alloy ingredient.</li><li><b>Bottom:</b> fuel as usual.</li></ol>
       <div class="warn"><b>Only unused tools work.</b> If the tool has lost even 1 durability point the slot refuses it (“Cannot smelt this item”). Alloy fresh tools right after casting them.</div>
       <p>Quality and enchantments are kept.</p></div></div>
+    <h3>Possible alloys</h3>
     <table><tr><th>Base</th><th>+ ingredient</th><th>= result</th><th>Effect</th></tr>
       <tr><td>Copper tool / armor</td><td>Tin ingots</td><td><b>Bronze</b></td><td>+25 % durability on tools, +50 % on armor</td></tr>
       <tr><td>Silver tool / armor</td><td>Copper ingots</td><td><b>Silver-Copper</b></td><td>a bit more durable than bronze, +0.5 damage</td></tr>
@@ -552,12 +634,13 @@ const GUIDE_BODY = {
     <p>How much ingredient depends on the item (e.g. bronze pickaxe 2 tin, chestplate 6 tin). <b>Carbon Crystal</b> is smelted from a Block of Coal. Search “Bronze” or “High-Carbon” in the recipe book for all combinations.</p>`;
   },
 
-  tools: () => `<h3>Tool wear & quality</h3>
+  tools: () => `<h3>How many blocks a pickaxe lasts</h3>
     <p>Every block costs <b>hardness × 100</b> durability with a pickaxe, but only <b>hardness × 67</b> with a war hammer. So a copper pickaxe (4800) breaks after only about 20 stone or 16 iron ore.</p>
     <table><tr><th>Pickaxe</th><th>Durability</th><th>Stone</th><th>Copper / tin / silver ore</th><th>Iron ore</th></tr>
       <tr><td>Copper</td><td>4800</td><td>20</td><td>19</td><td>16</td></tr><tr><td>Bronze</td><td>6000</td><td>25</td><td>24</td><td>20</td></tr>
       <tr><td>Iron</td><td>9600</td><td>40</td><td>38</td><td>32</td></tr><tr><td>High-Carbon Steel</td><td>12800</td><td>53</td><td>51</td><td>42</td></tr>
       <tr><td>Mithril</td><td>115200</td><td>480</td><td>460</td><td>384</td></tr></table>
+    <h3>What changes the wear</h3>
     <ul>
       <li><b>Quality</b> multiplies durability: from Wretched ×0.5 up to Legendary ×3.5 (shown in the tooltip).</li>
       <li>The witch curse <b>Equipment Decay</b> doubles all wear.</li>
@@ -567,7 +650,7 @@ const GUIDE_BODY = {
 
   gravel: () => {
     const gr = '13:0';
-    return `<h3>Metal from gravel</h3>
+    return `<h3>How to do it</h3>
     <p>Digging <a href="#r/${gr}">gravel</a> has a chance to drop <b>copper, silver and gold nuggets</b> and, rarely, gem shards. Otherwise you get flint and flint flakes.</p>
     <ol><li>Collect gravel with a shovel: river banks, lake and ocean floors, gravel hills.</li>
       <li>Make your own: the flint pickaxe turns stone and cobblestone into gravel. Place it and dig it again for another chance.</li>
@@ -577,7 +660,7 @@ const GUIDE_BODY = {
 
   animals: () => {
     const G = {k: '2:0'}, F = {k: '85:0'}, W = {k: '9:0'}, L = {k: '50:0'}, T = {k: '31:1'};
-    return `<h3>Keeping animals healthy</h3>
+    return `<h3>What they need</h3>
     <p>Cows, sheep, chickens, pigs, turkeys and ducks have three hidden values: <b>food, water and freedom</b>. If <b>any one drops below 25 %</b> the animal is sick and <b>turns grey</b>. Without care that takes only about 10–15 minutes.</p>
     <div class="warn"><b>While grey:</b> no new milk, eggs or feathers, no breeding, and a cow drops only leather, no meat. Below 5 % food or water it can't heal. Babies start with the lower values of their parents.</div>
     <table><tr><th>Need</th><th>What counts</th></tr>
@@ -587,15 +670,15 @@ const GUIDE_BODY = {
     <div class="legend">${['31:1', '37:0', '2:0', '9:0', '118:0'].map(k => lgItem(k, esc(nm(k)))).join('')}</div>
     <div class="note"><b>Short crowding is fine.</b> The game checks about every 5 seconds: a missing need costs 0.5 %, a fulfilled one gives back 10 %. Animals only get sick if something is missing all the time.</div>
     <h3>Which animals can be bred?</h3>
-    <table><tr><th>Animal</th><th>Breeding</th><th>Gives</th><th>Found in</th></tr>
-      <tr><td><b>Chicken</b></td><td>✅ seeds</td><td>eggs, feathers, meat</td><td>most grassy biomes</td></tr>
-      <tr><td><b>Duck</b></td><td>✅ seeds</td><td>eggs, feathers, 1 duck meat</td><td>swamp only</td></tr>
-      <tr><td><b>Turkey</b></td><td>✅ seeds or pumpkin seeds, needs <b>male + female</b></td><td>feathers, 1 turkey meat, <b>no eggs</b></td><td>most grassy biomes</td></tr>
-      <tr><td><b>Cow</b></td><td>✅ wheat</td><td>milk, leather, meat</td><td>most grassy biomes</td></tr>
-      <tr><td><b>Sheep</b></td><td>✅ wheat</td><td>wool, meat</td><td>most grassy biomes</td></tr>
-      <tr><td><b>Pig</b></td><td>✅ carrots, wild fruit, brown mushrooms</td><td>meat</td><td>most grassy biomes</td></tr>
-      <tr><td><b>Deer</b></td><td>❌ accepts no food</td><td>1–3 venison, 1–2 leather, 1–2 bones</td><td>forest, extreme hills</td></tr>
-      <tr><td><b>Green duck</b></td><td>❌ accepts no food</td><td>duck meat or duck head</td><td>most grassy biomes</td></tr></table>
+    <table><tr><th></th><th>Animal</th><th>Breeding</th><th>Gives</th><th>Found in</th></tr>
+      <tr><td>${cell('365:0')}</td><td><b>Chicken</b></td><td>✅ seeds</td><td>eggs, feathers, meat</td><td>most grassy biomes</td></tr>
+      <tr><td>${cell('2309:0')}</td><td><b>Duck</b></td><td>✅ seeds</td><td>eggs, feathers, 1 duck meat</td><td>swamp only</td></tr>
+      <tr><td>${cell('2498:0')}</td><td><b>Turkey</b></td><td>✅ seeds or pumpkin seeds, needs <b>male + female</b></td><td>feathers, 1 turkey meat, <b>no eggs</b></td><td>most grassy biomes</td></tr>
+      <tr><td>${cell('363:0')}</td><td><b>Cow</b></td><td>✅ wheat</td><td>milk, leather, meat</td><td>most grassy biomes</td></tr>
+      <tr><td>${cell('35:0')}</td><td><b>Sheep</b></td><td>✅ wheat</td><td>wool, meat</td><td>most grassy biomes</td></tr>
+      <tr><td>${cell('319:0')}</td><td><b>Pig</b></td><td>✅ carrots, wild fruit, brown mushrooms</td><td>meat</td><td>most grassy biomes</td></tr>
+      <tr><td>${cell('2510:0')}</td><td><b>Deer</b></td><td>❌ accepts no food</td><td>1–3 venison, 1–2 leather, 1–2 bones</td><td>forest, extreme hills</td></tr>
+      <tr><td>${cell('2313:0')}</td><td><b>Green duck</b></td><td>❌ accepts no food</td><td>duck meat or duck head</td><td>most grassy biomes</td></tr></table>
     <p>A thrown egg hatches only 1 time in 8, and duck eggs hatch into <b>chickens</b>. To get more ducks, feed two ducks.</p>
     <div class="warn"><b>Animals can disappear.</b> If no player is within 32 blocks for a few minutes, animals may despawn. A normal <b>wooden fence</b> within 16 blocks at about the same height prevents that, so always place at least one, even inside a stone wall.</div>
     <h3>Normal water or clean water?</h3>
@@ -656,7 +739,7 @@ const GUIDE_BODY = {
   underworld: () => {
     const eo = K('Element Obsidian'), P = '90:0', B = '7:0', fl = K('Flint and Steel');
     const F = {k: eo}, Pp = {k: P}, Bd = {k: B};
-    return `<h3>Getting to the Underworld</h3>
+    return `<h3>Building the portal</h3>
     <p>The Underworld is reached through a <b>deep portal</b>: a portal frame like a Nether portal, but made of <a href="#r/${eo}">Element Obsidian</a> and built at the very bottom of the world, sitting on bedrock.</p>
     <div class="row"><div>${layerGrid([[F, F, F, F], [F, Pp, Pp, F], [F, Pp, Pp, F], [F, Pp, Pp, F], [F, F, F, F], [Bd, Bd, Bd, Bd]], 'Side view')}</div>
     <div style="flex:1;min-width:300px"><ol>
@@ -664,15 +747,17 @@ const GUIDE_BODY = {
       <li>Build a portal frame from <b>Element Obsidian</b> (like a Nether portal: 4 wide, 5 high, 2×3 opening). The <b>bottom row must be at Y 8 or lower</b> with bedrock right below it.</li>
       <li>Light it with <a href="#r/${fl}">flint and steel</a> (fire or a spark).</li></ol>
       <div class="warn">A deep portal made of <b>normal obsidian</b> does not light. And an Element Obsidian portal that is <b>not</b> deep does not light in the Overworld either.</div>
-      <p><b>Where to get Element Obsidian:</b> the <b>Pillager Leader</b> drops 12 when killed, and the <b>Double-mouthed Cauldron</b> turns obsidian into Element Obsidian.</p>
-      <p><b>From the Underworld:</b> a deep Element Obsidian portal (again Y ≤ 8 on bedrock) leads on to the <b>Nether</b>; a normal one leads back to the Overworld.</p></div></div>
+      </div></div>
+    <h3>Where to get Element Obsidian</h3>
+      <p>The <b>Pillager Leader</b> drops 12 when killed, and the <b>Double-mouthed Cauldron</b> turns obsidian into Element Obsidian.</p>
+    <h3>Once you are there</h3>
+      <p><b>Onward portals:</b> a deep Element Obsidian portal (again Y ≤ 8 on bedrock) leads on to the <b>Nether</b>; a normal one leads back to the Overworld.</p>
     <p>Down there you find <b>mithril and adamantium</b> and about 8× more ore per chunk than in the Overworld. <a href="#ores/under">→ Underworld ore heights</a></p>
     <p class="hint">Read from the portal block code. Frame size is the usual Nether portal shape.</p>`;
   },
 };
 document.addEventListener('click', e => {
-  const gc = e.target.closest('[data-guide]'); if (gc) { go({t: 'guide', k: gc.dataset.guide}); return; }
-  const cs = e.target.closest('[data-coresel]'); if (cs) { coreSel = cs.dataset.coresel; render(); return; }
+  const cs = e.target.closest('[data-coresel]'); if (cs) { const y = left.scrollTop; coreSel = cs.dataset.coresel; render(); left.scrollTop = y; return; }
 });
 
 // ---- events
@@ -704,6 +789,7 @@ document.addEventListener('contextmenu', e => {
   e.preventDefault(); go({t: 'u', k: el.dataset.k});
 });
 document.addEventListener('keydown', e => {
+  if (e.target !== q && e.target.matches('input')) return;
   if (e.target === q) { if (e.key === 'Escape') { q.value = ''; renderGrid(); q.blur(); } return; }
   if ((e.key === 'r' || e.key === 'u') && hoverK) go({t: e.key, k: hoverK});
   else if (e.key === 'Backspace') back();
